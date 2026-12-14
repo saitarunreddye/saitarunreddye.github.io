@@ -1,0 +1,3217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="Sai Tarun Reddy (Tarun) - AI/ML & Software Engineer. Local LLM agents, distillation and eval loops, decentralized AI research, and production systems." />
+  <meta name="author" content="Sai Tarun Reddy" />
+  <meta name="theme-color" content="#f3f3f3" />
+  <title>Sai Tarun Reddy - Software Engineer, AI/ML</title>
+  <link rel="canonical" href="https://saitarunreddye.github.io/" />
+  <meta property="og:title" content="Sai Tarun Reddy - Software Engineer, AI/ML" />
+  <meta property="og:description" content="Software Engineer. Local LLM agents, eval loops, and production backends." />
+  <meta property="og:image" content="./assets/og.png" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="apple-touch-icon" href="./assets/og.png" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Sai Tarun Reddy","jobTitle":"Software Engineer, AI/ML","sameAs":["https://www.linkedin.com/in/esaitarun","https://github.com/saitarunreddye"]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preload" as="image" href="./assets/photo-portrait-400.jpg" imagesrcset="./assets/photo-portrait-400.jpg 400w, ./assets/photo-portrait-800.jpg 800w" imagesizes="(max-width: 700px) 70vw, 240px" fetchpriority="high" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t !== "light" && t !== "dark") {
+          t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <script>
+    try { history.scrollRestoration = "manual"; } catch (e) {}
+    if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+    scrollTo(0, 0);
+  </script>
+  <style>
+    :root, html[data-theme="light"] {
+      --bg: #f3f3f3;
+      --ink: #1e1e1e;
+      --muted: #5a5a5a;
+      --paper: #ffffff;
+      --line: #d4d4d4;
+      --accent: #16825d;
+      --accent-text: #127a54;
+      --syntax: #0b69a3;
+      --screen: #1e1e1e;
+      --gutter: #ececec;
+      --gutter-ink: #5a5a5a;
+      --grid: rgba(30,30,30,.06);
+      --ease-dive: cubic-bezier(.65, 0, .35, 1);
+    }
+    html.resizing, html.resizing * {
+      transition: none !important;
+      animation: none !important;
+    }
+    html[data-theme="dark"] {
+      --bg: #0f1115;
+      --ink: #e6e8eb;
+      --muted: #9aa3ad;
+      --paper: #161a20;
+      --line: #2c333c;
+      --accent: #3ecf9a;
+      --accent-text: #3ecf9a;
+      --syntax: #7eb8e8;
+      --screen: #0a0c10;
+      --gutter: #12151a;
+      --gutter-ink: #9aa3ad;
+      --grid: rgba(255,255,255,.06);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-padding-top: 88px; scroll-padding-bottom: 72px; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+    .gutter {
+      position: absolute;
+      left: 8px;
+      top: 72px;
+      bottom: 24px;
+      width: 36px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      line-height: 18px;
+      color: var(--gutter-ink);
+      text-align: right;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+    a:focus-visible, button:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .skip {
+      position: absolute;
+      left: -999px;
+      top: 8px;
+      z-index: 80;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 8px 12px;
+    }
+    .skip:focus { left: 12px; }
+
+    #home {
+      position: relative;
+      min-height: 100dvh;
+      z-index: 1;
+    }
+    #viewport {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    #stage {
+      position: absolute;
+      width: 1440px;
+      height: 810px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    .wordmark {
+      color: var(--ink);
+      position: absolute;
+      left: 64px;
+      right: 280px;
+      top: 88px;
+      height: 150px;
+      pointer-events: none;
+      z-index: 5;
+      overflow: visible;
+      clip-path: inset(100% 0 0 0);
+    }
+    .wordmark.is-in { clip-path: inset(0 0 0 0); transition: clip-path 900ms cubic-bezier(.22,1,.36,1); }
+    .wordmark text {
+      font-family: "IBM Plex Sans", sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+    .accent {
+      position: absolute;
+      left: 64px;
+      top: 232px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+      clip-path: inset(0 100% 0 0);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .accent.is-in { clip-path: inset(0 0 0 0); transition: clip-path 800ms 200ms ease; }
+
+    .nav-tags {
+      position: fixed;
+      left: max(12px, env(safe-area-inset-left));
+      top: 12px;
+      z-index: 55;
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .nav-tags button {
+      border: 0;
+      background: var(--ink);
+      color: var(--paper);
+      border-radius: 2px;
+      padding: 8px 10px;
+      min-height: 44px;
+      min-width: 44px;
+      font: 500 12px "IBM Plex Mono", monospace;
+      cursor: pointer;
+      transform: translateY(-24px);
+      opacity: 0;
+      white-space: nowrap;
+    }
+    .nav-tags button.is-active { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .nav-tags .path { opacity: .4; font-weight: 400; }
+
+    #id-card {
+      --strap-rest: 48px;
+      --strap: var(--strap-rest);
+      position: fixed;
+      top: 0;
+      right: max(8px, env(safe-area-inset-right));
+      z-index: 54;
+      width: 236px;
+      max-width: calc(100vw - 16px);
+      box-sizing: border-box;
+      padding-top: calc(var(--strap-rest) + env(safe-area-inset-top, 0px));
+      overflow: visible;
+      cursor: grab;
+      touch-action: none;
+    }
+    #id-card .badge-card { box-sizing: border-box; max-width: 100%; will-change: transform; }
+    #id-card:active { cursor: grabbing; }
+    #id-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    #id-card.is-compact { width: 168px; --strap-rest: 28px; }
+    #id-card.is-compact .badge-chips,
+    #id-card.is-compact .badge-id,
+    #id-card.is-compact .badge-strip { display: none; }
+    #id-card.is-compact .badge-photo { width: 36px; height: 44px; font-size: 10px; }
+    #id-card.is-compact .badge-photo img { object-position: 50% 14%; }
+    #id-card.is-compact .badge-body { grid-template-columns: 36px 1fr; gap: 8px; padding: 8px 10px 10px; }
+    #id-card.is-compact .badge-card strong { font-size: 12px; margin: 0; }
+    #id-card.is-compact .badge-role { font-size: 9px; }
+    #id-card.is-compact .badge-slot { margin-top: 6px; }
+    .lanyard {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 8px;
+      height: calc(var(--strap) + env(safe-area-inset-top, 0px));
+      margin: 0 0 0 -4px;
+      background: var(--accent);
+      border-radius: 1px;
+      z-index: 0;
+      pointer-events: none;
+      transform-origin: top center;
+    }
+    #id-card .badge-card { position: relative; z-index: 1; }
+    .lanyard .clip {
+      position: absolute;
+      left: 50%;
+      bottom: -8px;
+      width: 18px;
+      height: 12px;
+      margin-left: -9px;
+      border: 2px solid var(--ink);
+      border-radius: 2px 2px 3px 3px;
+      background: #e8e8e8;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+    .badge-card {
+      position: relative;
+      background: var(--paper);
+      border: 1px solid #b8b8b8;
+      border-radius: 10px;
+      overflow: hidden;
+      font-size: 12px;
+      line-height: 1.4;
+      box-shadow:
+        0 1px 0 rgba(255,255,255,.9) inset,
+        0 0 0 1px rgba(255,255,255,.4) inset,
+        0 8px 18px rgba(30,30,30,.16),
+        0 2px 0 rgba(30,30,30,.08);
+    }
+    .badge-card::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(22,130,93,.28);
+      border-radius: 7px;
+      pointer-events: none;
+    }
+    .badge-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.28) 48%, transparent 62%);
+      opacity: .55;
+    }
+    .badge-slot {
+      width: 26px;
+      height: 7px;
+      margin: 10px auto 0;
+      border-radius: 4px;
+      border: 1.5px solid #9a9a9a;
+      background: var(--bg);
+      box-shadow: inset 0 1px 2px rgba(0,0,0,.18);
+    }
+    .badge-body {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 10px;
+      padding: 12px;
+      align-items: center;
+    }
+    .badge-photo {
+      position: relative;
+      width: 72px;
+      height: 88px;
+      background: var(--bg);
+      border: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--accent-text);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+    .badge-photo span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .badge-photo img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 22%;
+      display: block;
+    }
+    .badge-photo img[hidden] { display: none; }
+    .badge-card strong { display: block; font-size: 14px; margin: 0 0 4px; }
+    .badge-role { font-family: "IBM Plex Mono", monospace; font-size: 10px; letter-spacing: .04em; color: var(--muted); display: block; }
+    .badge-id { font-family: "IBM Plex Mono", monospace; font-size: 10px; color: var(--accent-text); display: block; margin-top: 6px; }
+    .badge-strip {
+      height: 10px;
+      background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px);
+      opacity: .55;
+    }
+    .badge-chips {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 2px;
+      padding: 8px 6px 12px;
+      justify-content: space-between;
+    }
+    .badge-chips a, .badge-chips button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: 6px 2px;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      text-decoration: none;
+      border-radius: 6px;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      flex: 1 1 0;
+      white-space: nowrap;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 9px;
+      cursor: pointer;
+    }
+    .badge-chips img, .badge-chips .file-ic { width: 22px; height: 22px; display: block; }
+
+    #world {
+      position: absolute;
+      inset: 0;
+      perspective: 1600px;
+      transform-style: preserve-3d;
+    }
+    #laptop {
+      position: absolute;
+      left: 760px;
+      top: 300px;
+      width: 560px;
+      height: 400px;
+      transform-style: preserve-3d;
+      transform: rotateX(14deg) rotateY(-16deg) translateZ(0);
+      z-index: 3;
+      transition:
+        left 1.7s var(--ease-dive),
+        top 1.7s var(--ease-dive),
+        width 1.7s var(--ease-dive),
+        height 1.7s var(--ease-dive),
+        transform 1.7s var(--ease-dive);
+    }
+    .lid, .base { background: #2a2a2a; border-radius: 14px; }
+    .lid {
+      height: 360px;
+      padding: 14px;
+      box-shadow: 0 16px 32px rgba(20,20,20,.16);
+      transition: height 1.7s var(--ease-dive);
+    }
+    .screen {
+      position: relative;
+      height: 100%;
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--screen);
+      color: var(--paper);
+    }
+    .screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .scanlines {
+      position: absolute; inset: 0; pointer-events: none; z-index: 2;
+      background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(255,255,255,.03) 2px 3px);
+    }
+    .hud {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: #c8c8c8;
+    }
+    .eval-ring { width: 72px; height: 72px; display: block; }
+    .eval-ring .track { fill: none; stroke: #3a3a3a; stroke-width: 5; }
+    .eval-ring .prog {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 5;
+      stroke-linecap: square;
+      transform: rotate(-90deg);
+      transform-origin: 40px 40px;
+      stroke-dasharray: 201;
+      stroke-dashoffset: 45;
+    }
+    .eval-ring.is-on .prog { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s var(--ease-dive); }
+    .eval-ring text { fill: #e8e8e8; font-size: 11px; font-family: "IBM Plex Mono", monospace; }
+    .boot-log { margin: 0; max-width: 18ch; line-height: 1.4; }
+    .boot-log .caret {
+      display: inline-block;
+      width: 7px; height: 12px;
+      background: var(--accent);
+      margin-left: 2px;
+      vertical-align: -1px;
+      animation: blink 1s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .base { height: 18px; margin-top: 8px; border-radius: 0 0 18px 18px; }
+
+    .hero-copy {
+      position: absolute;
+      left: 64px;
+      top: 268px;
+      z-index: 4;
+      max-width: 640px;
+    }
+    .hero-copy h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .hero-copy p { margin: 0 0 10px; font-size: 16px; line-height: 1.55; color: var(--muted); }
+    .hero-copy .sub { max-width: 52ch; }
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      margin-top: 14px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+    }
+    .hero-links a {
+      color: var(--syntax);
+      text-underline-offset: 3px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hero-links svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+
+    #sec-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 70;
+      pointer-events: none;
+    }
+    .sec-progress-track {
+      height: 2px;
+      background: transparent;
+    }
+    .sec-progress-fill {
+      height: 2px;
+      width: 100%;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left center;
+      will-change: transform;
+    }
+    .sec-progress-dots {
+      position: fixed;
+      left: max(10px, env(safe-area-inset-left));
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 70;
+      pointer-events: none;
+    }
+    .sec-progress-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--line);
+      transform: scale(.85);
+    }
+    .sec-progress-dots span.is-active {
+      background: var(--accent);
+      transform: scale(1);
+    }
+
+    .page-section {
+      position: relative;
+      z-index: 2;
+      padding: 96px max(24px, 7vw) 112px;
+      padding-right: max(24px, min(28vw, 280px));
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    #projects {
+      /* Keep fixed nav / badge / theme dock from covering cards and headings. */
+      padding-top: 104px;
+      padding-bottom: 128px;
+      overflow-anchor: none;
+    }
+    .sec-kicker {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      color: var(--accent-text);
+    }
+    .sec-kicker .sec-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 18px;
+      border: 1px solid var(--accent);
+      color: var(--accent-text);
+      font-size: 10px;
+      letter-spacing: .06em;
+    }
+    .sec-kicker .sec-rule {
+      flex: 1;
+      height: 1px;
+      background: var(--accent);
+      opacity: .35;
+      transform-origin: left center;
+    }
+    .page-section .prompt {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      color: var(--accent-text);
+      margin: 0 0 8px;
+    }
+    .page-section h2 {
+      margin: 0 0 12px;
+      font-size: clamp(28px, 4vw, 44px);
+      letter-spacing: -.03em;
+    }
+    .page-section > p.lead { color: var(--muted); max-width: 62ch; font-size: 16px; line-height: 1.6; }
+    .page-section h3 {
+      font-size: 13px;
+      margin: 28px 0 10px;
+      font-family: "IBM Plex Mono", monospace;
+      color: var(--accent-text);
+    }
+
+    .ticket {
+      background: var(--paper);
+      color: var(--ink);
+      border-radius: 4px;
+      padding: 4px 16px 10px;
+      border: 1px solid var(--line);
+    }
+    .ticket-bar {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      color: var(--accent-text);
+      padding: 8px 0 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    .t-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .t-row:last-child { border-bottom: 0; }
+    .t-lab {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding-top: 3px;
+    }
+    .t-val { font-size: 14px; line-height: 1.45; }
+    .t-val strong { font-size: 20px; font-weight: 600; letter-spacing: -.02em; display: block; }
+    .t-type { font-family: "IBM Plex Mono", monospace; font-size: 11px; color: var(--accent-text); letter-spacing: 0.04em; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chips span {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      border: 1px solid var(--line);
+      padding: 3px 8px;
+      border-radius: 2px;
+      background: var(--bg);
+    }
+    .t-val ul { margin: 0; padding-left: 18px; }
+    .t-val li { font-size: 13px; margin: 4px 0; color: var(--muted); }
+
+    .git-graph { position: relative; margin: 22px 0 8px; padding-left: 28px; }
+    .git-graph::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--accent);
+      transform-origin: top;
+    }
+    html:not([data-reduced]) #experience .git-graph::before { transform: scaleY(0); }
+    html:not([data-reduced]) #experience.is-in .git-graph::before {
+      transform: scaleY(1);
+      transition: transform .9s var(--ease-dive);
+    }
+    .commit { position: relative; margin: 0 0 18px; }
+    html:not([data-reduced]) #experience .commit {
+      opacity: 0;
+      transform: translateX(-32px);
+    }
+    html:not([data-reduced]) #experience.is-in .commit {
+      opacity: 1;
+      transform: none;
+      transition: opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1);
+    }
+    html:not([data-reduced]) #experience.is-in .commit:nth-child(1) { transition-delay: 80ms; }
+    html:not([data-reduced]) #experience.is-in .commit:nth-child(2) { transition-delay: 200ms; }
+    html:not([data-reduced]) #experience.is-in .commit:nth-child(3) { transition-delay: 320ms; }
+    .commit::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 14px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--paper);
+      border: 2px solid var(--accent);
+    }
+    .commit-head {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      padding: 8px 10px;
+      cursor: pointer;
+    }
+    .commit:not(.open) .ticket { display: none; }
+
+    .proj-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 16px;
+      margin-top: 28px;
+      align-items: start;
+      overflow-anchor: none;
+      perspective: none;
+    }
+    .proj-card {
+      position: relative;
+      min-width: 0;
+      width: 100%;
+      max-width: 280px;
+      margin: 0 auto;
+      aspect-ratio: 5 / 7;
+      height: auto;
+      overflow: visible;
+      overflow-anchor: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      z-index: 1;
+    }
+    .proj-card.is-last-odd {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      aspect-ratio: 2.35 / 1;
+    }
+    .proj-card.is-open {
+      z-index: 6;
+      aspect-ratio: auto;
+      height: min(72vh, 640px);
+      max-width: min(360px, 100%);
+    }
+    .proj-card.is-last-odd.is-open {
+      width: 100%;
+      max-width: none;
+      height: min(72vh, 680px);
+    }
+    .proj-scene {
+      width: 100%;
+      height: 100%;
+      perspective: 1400px;
+      -webkit-perspective: 1400px;
+    }
+    .proj-flip {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      -webkit-transform-style: preserve-3d;
+      transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+      will-change: transform;
+    }
+    .proj-card.is-open .proj-flip {
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+    .proj-front,
+    .proj-back {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      border-radius: 2px;
+      box-sizing: border-box;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      -moz-backface-visibility: hidden;
+      overflow: hidden;
+    }
+    .proj-front {
+      padding: 16px 14px 14px;
+      transform: rotateY(0deg);
+      -webkit-transform: rotateY(0deg);
+    }
+    .proj-back {
+      padding: 0;
+      transform: rotateY(180deg);
+      -webkit-transform: rotateY(180deg);
+    }
+    html[data-reduced] .proj-flip {
+      transition: none;
+      transform: none !important;
+      -webkit-transform: none !important;
+    }
+    html[data-reduced] .proj-front,
+    html[data-reduced] .proj-back {
+      transition: opacity .35s ease;
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+      transform: none !important;
+      -webkit-transform: none !important;
+    }
+    html[data-reduced] .proj-back {
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    html[data-reduced] .proj-card.is-open .proj-front {
+      opacity: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+    html[data-reduced] .proj-card.is-open .proj-back {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 1;
+    }
+    html:not([data-reduced]) #projects .prompt-type,
+    html:not([data-reduced]) #projects .sec-kicker .sec-rule {
+      clip-path: inset(0 100% 0 0);
+    }
+    html:not([data-reduced]) #projects.is-in .prompt-type {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path .7s steps(22);
+    }
+    html:not([data-reduced]) #projects.is-in .sec-kicker .sec-rule {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path .6s var(--ease-dive);
+    }
+    html:not([data-reduced]) .proj-card {
+      opacity: 0;
+    }
+    html:not([data-reduced]) #projects.is-in .proj-card,
+    html:not([data-reduced]) .proj-card.is-shown {
+      opacity: 1;
+      transition: opacity .5s ease;
+    }
+    html:not([data-reduced]) #projects.is-in .proj-card:nth-child(1),
+    html:not([data-reduced]) .proj-card.is-shown:nth-child(1) { transition-delay: 90ms; }
+    html:not([data-reduced]) #projects.is-in .proj-card:nth-child(2),
+    html:not([data-reduced]) .proj-card.is-shown:nth-child(2) { transition-delay: 160ms; }
+    html:not([data-reduced]) #projects.is-in .proj-card:nth-child(3),
+    html:not([data-reduced]) .proj-card.is-shown:nth-child(3) { transition-delay: 230ms; }
+    html:not([data-reduced]) #projects.is-in .proj-card:nth-child(4),
+    html:not([data-reduced]) .proj-card.is-shown:nth-child(4) { transition-delay: 300ms; }
+    html:not([data-reduced]) #projects.is-in .proj-card:nth-child(5),
+    html:not([data-reduced]) .proj-card.is-shown:nth-child(5) { transition-delay: 370ms; }
+    @media (hover: hover) and (pointer: fine) {
+      #projects.is-in .proj-card:not(.is-open):hover .proj-front {
+        box-shadow: 0 10px 22px rgba(22, 130, 93, .12);
+        translate: 0 -3px;
+      }
+    }
+    .proj-face {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+    .proj-back-bar {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      min-height: 52px;
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--line);
+      background: var(--paper);
+    }
+    .proj-close {
+      position: static;
+      z-index: 4;
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 2px;
+      flex: 0 0 auto;
+    }
+    .proj-back-scroll {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 14px 16px 16px;
+      overscroll-behavior: contain;
+    }
+    .proj-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      align-content: flex-start;
+      gap: 8px 10px;
+      padding-right: 0;
+      min-height: 0;
+    }
+    .proj-card h3,
+    .proj-name {
+      display: block;
+      margin: 0;
+      font-family: "IBM Plex Sans", sans-serif;
+      font-size: clamp(18px, 2vw, 22px);
+      font-weight: 600;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+    .proj-front .proj-name {
+      font-size: clamp(17px, 2.4vw, 22px);
+    }
+    .proj-tagline {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 4;
+      line-clamp: 4;
+      overflow: hidden;
+      margin: 10px 0 12px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+      flex: 1 1 auto;
+    }
+    .proj-summary {
+      margin: 8px 0 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .proj-face .chips { margin-top: auto; }
+    .proj-front .chips span {
+      font-size: 10px;
+      padding: 3px 7px;
+    }
+    .proj-hint {
+      margin-top: 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      letter-spacing: .04em;
+      color: var(--accent-text);
+      text-transform: uppercase;
+    }
+    .proj-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+    .proj-stats div {
+      min-width: 88px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 7px 10px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .proj-stats b { display: block; color: var(--accent-text); font-size: 15px; font-weight: 500; margin-top: 3px; }
+    .proj-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      min-height: 44px;
+      margin-top: 12px;
+    }
+    .ext-link {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--syntax);
+      min-height: 44px;
+      padding: 8px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .story-wrap {
+      display: block;
+      margin-top: 4px;
+    }
+    .story-clip { overflow: visible; min-height: 0; }
+    .story {
+      padding: 4px 0 4px;
+      border-left: 2px solid var(--accent);
+      margin: 10px 0 0 4px;
+      padding-left: 14px;
+    }
+    .story-step {
+      margin: 0 0 22px;
+      opacity: 1;
+    }
+    html:not([data-reduced]) .story-step {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    html:not([data-reduced]) .story-step.in {
+      opacity: 1;
+      transform: none;
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .story-step h3 {
+      margin: 0 0 6px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      color: var(--accent-text);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+    }
+    .story-step p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.6; }
+    .vis {
+      margin-top: 12px;
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+    }
+    .vis .wire { fill: none; stroke: var(--line); stroke-width: 1.5; }
+    .vis .flow {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 2;
+      stroke-dasharray: 6 10;
+      stroke-dashoffset: 0;
+    }
+    html:not([data-reduced]) .story-wrap.open .flow { animation: dash 1.4s linear infinite; }
+    @keyframes dash { to { stroke-dashoffset: -32; } }
+    .vis .box { fill: var(--paper); stroke: var(--accent); }
+    .vis text { font-family: "IBM Plex Mono", monospace; font-size: 11px; fill: var(--ink); }
+    .vis .pulse { transform-origin: center; transform-box: fill-box; }
+    html:not([data-reduced]) .story-wrap.open .pulse { animation: pulse .9s ease-in-out infinite alternate; }
+    @keyframes pulse { from { opacity: .35; transform: scale(.92); } to { opacity: 1; transform: scale(1); } }
+    html:not([data-reduced]) .story-wrap.open .loop {
+      fill: none;
+      stroke: var(--accent);
+      stroke-dasharray: 140;
+      stroke-dashoffset: 140;
+      animation: drawloop 2.2s ease forwards, dash 2.4s linear 2.2s infinite;
+    }
+    @keyframes drawloop { to { stroke-dashoffset: 0; } }
+    .why-slot { display: none; }
+
+    .overlay {
+      position: fixed; inset: 0; z-index: 90;
+      display: block;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      background: rgba(30,30,30,.45);
+      transition: opacity .35s var(--ease-dive), visibility .35s;
+    }
+    .overlay.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    body.is-overlay { overflow: hidden; }
+    body.is-overlay #id-card,
+    body.is-overlay .nav-tags,
+    body.is-overlay .chrome-dock,
+    body.is-overlay .phone-chrome-bar { visibility: hidden; pointer-events: none; }
+    /* Phone-only solid header; hidden on tablet/desktop so those layouts stay identical. */
+    .phone-chrome-bar { display: none; }
+    .term-shell {
+      background: #0f1115;
+      color: #c8d0d8;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      min-height: 100%;
+      padding: 20px 16px 80px;
+      overflow: auto;
+    }
+    .term-shell .close {
+      position: sticky; top: 16px;
+      display: block;
+      margin: 0 0 12px auto;
+      border: 0;
+      background: #e6e8eb;
+      color: #0f1115;
+      border-radius: 2px;
+      padding: 8px 12px;
+      cursor: pointer;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      z-index: 2;
+    }
+    .term-shell .out { white-space: pre-wrap; }
+    .term-shell form { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
+    .term-shell input {
+      flex: 1;
+      background: transparent;
+      border: 0;
+      color: #e6e8eb;
+      font: inherit;
+      outline: none;
+    }
+    .chrome-dock {
+      position: fixed;
+      left: auto;
+      right: max(10px, env(safe-area-inset-right));
+      bottom: max(12px, env(safe-area-inset-bottom));
+      z-index: 56;
+      display: flex;
+      gap: 8px;
+    }
+    @media (max-width: 820px) {
+      /* Sit in the badge clearance column so theme never covers project cards. */
+      .chrome-dock {
+        right: max(8px, env(safe-area-inset-right));
+        bottom: max(12px, env(safe-area-inset-bottom));
+      }
+    }
+    .chrome-dock button {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      padding: 0 10px;
+    }
+    .chrome-dock .theme-ic {
+      display: none;
+      width: 18px;
+      height: 18px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.7;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+    .chrome-dock .theme-ic-moon { fill: currentColor; stroke: none; }
+    .chrome-dock .theme-label { display: inline; }
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: var(--paper);
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      padding: 8px 12px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; }
+
+    .skill-graph { width: 100%; max-width: 960px; height: auto; overflow: visible; }
+    .skill-graph .edge {
+      stroke: var(--line);
+      stroke-width: 1.2;
+      fill: none;
+      stroke-linecap: round;
+    }
+    .skill-graph .node { fill: var(--paper); stroke: var(--accent); stroke-width: 1.6; }
+    .skill-graph text {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      fill: var(--ink);
+      cursor: pointer;
+      paint-order: stroke;
+      stroke: var(--paper);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .skill-graph .leader { stroke: var(--line); stroke-width: 1; fill: none; }
+    .skill-fallback button {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      margin: 4px 4px 0 0;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 6px 8px;
+      cursor: pointer;
+    }
+    .reveal { opacity: 1; }
+    html:not([data-reduced]) .reveal { opacity: 0; transform: translateY(12px); }
+    html:not([data-reduced]) .reveal.in {
+      opacity: 1;
+      transform: none;
+      transition: opacity .55s ease, transform .55s cubic-bezier(.22,1,.36,1);
+    }
+    .about-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      margin: 12px 0 8px;
+    }
+    html:not([data-reduced]) #about .monitor-frame {
+      clip-path: inset(0 0 100% 0);
+    }
+    html:not([data-reduced]) #about.is-in .monitor-frame {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path .75s var(--ease-dive);
+    }
+    html:not([data-reduced]) #about .about-copy p,
+    html:not([data-reduced]) #about .about-copy .copy-email {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    html:not([data-reduced]) #about.is-in .about-copy p,
+    html:not([data-reduced]) #about.is-in .about-copy .copy-email {
+      opacity: 1;
+      transform: none;
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    html:not([data-reduced]) #about.is-in .about-copy p:nth-child(1) { transition-delay: 180ms; }
+    html:not([data-reduced]) #about.is-in .about-copy p:nth-child(2) { transition-delay: 280ms; }
+    html:not([data-reduced]) #about.is-in .about-copy p:nth-child(3) { transition-delay: 360ms; }
+    html:not([data-reduced]) #experience .sec-kicker .sec-rule,
+    html:not([data-reduced]) #about .sec-kicker .sec-rule {
+      clip-path: inset(0 100% 0 0);
+    }
+    html:not([data-reduced]) #experience.is-in .sec-kicker .sec-rule,
+    html:not([data-reduced]) #about.is-in .sec-kicker .sec-rule {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path .7s var(--ease-dive);
+    }
+    .monitor-frame {
+      margin: 0;
+      background: var(--ink);
+      border-radius: 8px;
+      padding: 10px 10px 6px;
+      color: var(--paper);
+    }
+    .monitor-frame img {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-position: 35% 20%;
+      border-radius: 2px;
+      background: #2a2a2a;
+    }
+    .monitor-frame figcaption {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 11px;
+      padding: 6px 2px 4px;
+      color: #9ec8ef;
+    }
+    .copy-email, .inline-go {
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .inline-go {
+      font: inherit;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 14px;
+      color: var(--syntax);
+      background: none;
+      border: 0;
+      padding: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .cta-row { margin-top: 28px; }
+    .get-in-touch {
+      position: relative;
+      z-index: 2;
+      margin: 0 auto;
+      padding: 72px max(24px, 7vw) 120px;
+      padding-right: max(24px, min(28vw, 280px));
+      max-width: 1200px;
+      border-top: 1px solid var(--line);
+    }
+    .get-in-touch h2 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -.03em;
+    }
+    .get-in-touch .lead { color: var(--muted); max-width: 52ch; }
+    .touch-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .touch-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      text-decoration: none;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+    }
+    .touch-links a.primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .touch-links svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    html:not([data-reduced]) .get-in-touch {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    html:not([data-reduced]) .get-in-touch.is-in {
+      opacity: 1;
+      transform: none;
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .cta-row a {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--paper) !important;
+      text-decoration: none;
+      padding: 10px 14px;
+      font-family: "IBM Plex Mono", monospace;
+      font-size: 13px;
+    }
+    .page-section p, .page-section li { font-size: 16px; line-height: 1.65; color: var(--muted); }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+    .skill-grid section { border: 1px solid var(--line); padding: 12px; background: var(--paper); }
+    .skill-grid h4 { margin: 0 0 8px; font-family: "IBM Plex Mono", monospace; font-size: 12px; color: var(--ink); }
+
+    @media (max-width: 700px) {
+      .about-hero { grid-template-columns: 1fr; }
+      .monitor-frame { max-width: 240px; }
+    }
+    @media (max-width: 820px) {
+      .nav-tags { left: 8px; top: 10px; right: 116px; z-index: 55; flex-wrap: nowrap; gap: 3px; }
+      .nav-tags button { font-size: 10px; padding: 10px 5px; min-height: 44px; }
+      #id-card { right: 8px; width: 108px; max-width: calc(100vw - 16px); }
+      #id-card.is-compact { width: min(108px, calc(100vw - 16px)); --strap-rest: 18px; }
+      #id-card:not(.is-compact) { width: min(280px, calc(100vw - 16px)); }
+      .gutter { display: none; }
+      .hero-copy { left: 16px; right: 16px; top: 148px; max-width: none; }
+      .hero-copy p { font-size: 15px; }
+      .accent { left: 16px; top: 104px; font-size: 12px; }
+      #world { perspective: none; transform: none; }
+      #laptop {
+        left: 5%;
+        right: 5%;
+        width: auto;
+        top: auto;
+        bottom: max(8px, env(safe-area-inset-bottom));
+        height: min(30dvh, calc(100dvh - 280px));
+        transform: none !important;
+      }
+      .lid { height: calc(100% - 14px); padding: 8px; }
+      .base { height: 10px; margin-top: 4px; }
+      .hud { bottom: 8px; right: 8px; gap: 8px; }
+      .eval-ring { width: 56px; height: 56px; }
+      .boot-log { font-size: 10px; }
+      .page-section { padding: 96px 16px 120px; padding-right: max(16px, 116px); }
+      #projects { padding-top: 108px; padding-bottom: 140px; padding-right: max(16px, 116px); }
+      .proj-list { grid-template-columns: 1fr; justify-items: center; }
+      .proj-card {
+        grid-column: auto;
+        max-width: min(280px, 100%);
+      }
+      .proj-card.is-last-odd {
+        grid-column: auto;
+        width: 100%;
+        max-width: min(280px, 100%);
+        aspect-ratio: 5 / 7;
+        margin: 0 auto;
+      }
+      .proj-card.is-open,
+      .proj-card.is-last-odd.is-open {
+        height: min(78vh, 680px);
+        max-width: min(320px, 100%);
+        width: 100%;
+      }
+      .get-in-touch { padding: 64px 16px 140px; padding-right: max(16px, 116px); }
+      .sec-progress-dots { display: none; }
+      .wordmark {
+        left: 16px;
+        right: auto;
+        top: 56px;
+        height: 30px;
+        width: calc(100% - 128px);
+      }
+      .t-row { grid-template-columns: 78px minmax(0, 1fr); }
+    }
+    /*
+      Phones only (<=480px). Tablet/desktop keep the 820px rules above.
+      Decisions: compact sticky path-nav + photo-pill chrome; drop badge gutter;
+      hero stacks then docks laptop under links; experience stacks meta;
+      projects go full-bleed; theme dock keeps bottom safe padding.
+    */
+    @media (max-width: 480px) {
+      /* Full-bleed solid strip so page text never shows between/behind pills + badge. */
+      html {
+        --phone-chrome-h: calc(82px + env(safe-area-inset-top, 0px));
+        scroll-padding-top: var(--phone-chrome-h);
+      }
+      .phone-chrome-bar {
+        display: block;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        width: 100%;
+        height: var(--phone-chrome-h);
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        z-index: 53;
+        pointer-events: auto;
+      }
+      .nav-tags {
+        left: max(6px, env(safe-area-inset-left));
+        /* Reserve theme (44) + gap + badge (56) so pills never meet the icon. */
+        right: 124px;
+        top: max(6px, env(safe-area-inset-top));
+        gap: 3px;
+        z-index: 55;
+      }
+      .nav-tags .path { display: none; }
+      .nav-tags button {
+        font-size: 9px;
+        padding: 0 6px;
+        min-height: 44px;
+        min-width: 0;
+        border-radius: 2px;
+        overflow: visible;
+        white-space: nowrap;
+      }
+      #id-card {
+        right: max(6px, env(safe-area-inset-right));
+        width: 56px;
+        max-width: calc(100vw - 12px);
+        padding-top: calc(var(--strap-rest) + env(safe-area-inset-top, 0px));
+      }
+      #id-card.is-compact {
+        width: 56px;
+        --strap-rest: 8px;
+      }
+      #id-card.is-compact .badge-body {
+        grid-template-columns: 1fr;
+        gap: 0;
+        padding: 5px;
+        justify-items: center;
+      }
+      #id-card.is-compact .badge-photo {
+        width: 38px;
+        height: 46px;
+        font-size: 9px;
+      }
+      #id-card.is-compact .badge-card strong,
+      #id-card.is-compact .badge-role {
+        display: none;
+      }
+      #id-card.is-compact .badge-slot {
+        margin-top: 3px;
+        width: 16px;
+        height: 7px;
+      }
+      #id-card:not(.is-compact) {
+        width: min(300px, calc(100vw - 12px));
+        z-index: 60;
+      }
+      .wordmark {
+        left: 18px;
+        right: auto;
+        /* Sit below the compact badge pill, with clear air under the sticky chrome. */
+        top: 96px;
+        height: 30px;
+        width: calc(100% - 36px);
+      }
+      .accent {
+        left: 18px;
+        right: 18px;
+        top: 132px;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        line-height: 1.35;
+      }
+      .hero-copy {
+        left: 18px;
+        right: 18px;
+        /* ~14px clear air under the accent title line */
+        top: 174px;
+        max-width: none;
+      }
+      .hero-copy .sub {
+        max-width: 36ch;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      .hero-copy p { margin: 0 0 10px; font-size: 16px; line-height: 1.55; }
+      .hero-links {
+        margin-top: 6px;
+        gap: 4px 4px;
+      }
+      .hero-links a {
+        min-height: 44px;
+        padding: 10px 8px 10px 0;
+        font-size: 13px;
+      }
+      #laptop {
+        left: 5%;
+        right: 5%;
+        width: auto;
+        top: 320px;
+        bottom: auto;
+        height: min(30vh, 220px);
+        height: min(30svh, 220px);
+        transform: none !important;
+      }
+      .lid { height: calc(100% - 12px); padding: 7px; }
+      .base { height: 9px; margin-top: 3px; }
+      .hud { bottom: 6px; right: 6px; gap: 6px; }
+      .eval-ring { width: 52px; height: 52px; }
+      .boot-log { font-size: 10px; max-width: 16ch; }
+
+      #home {
+        min-height: 0;
+        height: auto;
+      }
+      #viewport {
+        position: relative;
+        inset: auto;
+        height: auto;
+        overflow: visible;
+      }
+      #stage {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 420px;
+      }
+      .page-section,
+      #projects,
+      .get-in-touch {
+        padding-left: 18px;
+        padding-right: 18px;
+        max-width: none;
+        scroll-margin-top: var(--phone-chrome-h);
+      }
+      #home,
+      #experience,
+      #about,
+      #contact {
+        scroll-margin-top: var(--phone-chrome-h);
+      }
+      .page-section {
+        padding-top: 12px;
+        padding-bottom: 64px;
+      }
+      #projects {
+        padding-top: 12px;
+        padding-bottom: 72px;
+      }
+      .get-in-touch {
+        padding-top: 20px;
+        padding-bottom: 80px;
+        scroll-margin-top: var(--phone-chrome-h);
+      }
+      .page-section h2,
+      .get-in-touch h2 {
+        font-size: clamp(26px, 7.2vw, 34px);
+        line-height: 1.15;
+        margin-bottom: 10px;
+      }
+      .page-section > p.lead,
+      .get-in-touch .lead,
+      .page-section p,
+      .about-copy p {
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 36ch;
+      }
+      .sec-kicker { margin-bottom: 14px; }
+      .page-section .prompt { margin-bottom: 10px; font-size: 12px; }
+
+      .git-graph {
+        padding-left: 20px;
+        margin-top: 14px;
+        margin-bottom: 4px;
+      }
+      .git-graph::before { left: 7px; }
+      .commit { margin-bottom: 14px; }
+      .commit::before {
+        left: -16px;
+        top: 16px;
+        width: 10px;
+        height: 10px;
+      }
+      .commit-head {
+        font-size: 11px;
+        line-height: 1.35;
+        min-height: 44px;
+        padding: 10px 10px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .ticket { padding: 6px 12px 12px; }
+      .t-row {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 10px 0;
+      }
+      .t-lab {
+        padding-top: 0;
+        font-size: 10px;
+      }
+      .t-val { font-size: 15px; line-height: 1.5; }
+      .t-val strong {
+        font-size: 17px;
+        letter-spacing: -.02em;
+      }
+      .t-val ul { padding-left: 1.1em; }
+      .t-val li {
+        font-size: 15px;
+        line-height: 1.5;
+        margin: 6px 0;
+      }
+
+      .proj-list {
+        grid-template-columns: 1fr;
+        justify-items: stretch;
+        gap: 16px;
+        margin-top: 20px;
+      }
+      .proj-card,
+      .proj-card.is-last-odd {
+        max-width: none;
+        width: 100%;
+        margin: 0;
+        aspect-ratio: auto;
+        height: auto;
+        min-height: 160px;
+      }
+      /* Closed: front in normal flow so height follows content (no empty void). */
+      .proj-card:not(.is-open) .proj-scene,
+      .proj-card:not(.is-open) .proj-flip {
+        height: auto;
+        min-height: 0;
+      }
+      .proj-card:not(.is-open) .proj-front {
+        position: relative;
+        inset: auto;
+        height: auto;
+        min-height: 0;
+        transform: none;
+        -webkit-transform: none;
+      }
+      .proj-card:not(.is-open) .proj-back {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .proj-card.is-open,
+      .proj-card.is-last-odd.is-open {
+        max-width: none;
+        width: 100%;
+        aspect-ratio: auto;
+        min-height: 0;
+        height: min(84vh, 720px);
+        height: min(84svh, 720px);
+      }
+      .proj-card.is-open .proj-scene,
+      .proj-card.is-open .proj-flip {
+        height: 100%;
+      }
+      .proj-card.is-open .proj-front,
+      .proj-card.is-open .proj-back {
+        position: absolute;
+        inset: 0;
+        pointer-events: auto;
+      }
+      .proj-card.is-open .proj-front {
+        transform: rotateY(0deg);
+        -webkit-transform: rotateY(0deg);
+      }
+      .proj-front {
+        padding: 14px 14px 12px;
+      }
+      .proj-front .proj-tagline {
+        flex: 0 1 auto;
+        margin: 6px 0 8px;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+      }
+      .proj-face .chips {
+        margin-top: 8px;
+      }
+      .proj-hint { margin-top: 8px; }
+      .proj-name { font-size: clamp(20px, 6vw, 26px); }
+      .proj-summary { font-size: 15px; line-height: 1.5; }
+      .proj-back-scroll { padding: 14px 16px 20px; }
+      .proj-back-bar { min-height: 52px; }
+      .proj-close {
+        width: 44px;
+        height: 44px;
+      }
+
+      .about-hero {
+        gap: 16px;
+        margin: 8px 0 12px;
+      }
+      .monitor-frame { max-width: min(220px, 100%); }
+      .skill-graph { margin-top: 8px; }
+      .cta-row { margin-top: 22px; }
+      .cta-row a {
+        min-height: 44px;
+        padding: 12px 14px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .touch-links { gap: 8px; margin-top: 16px; }
+      .touch-links a {
+        min-height: 44px;
+        flex: 1 1 calc(50% - 8px);
+        justify-content: center;
+      }
+      .touch-links a[href^="tel:"] {
+        flex: 1 1 100%;
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      /* Theme icon sits in reserved chrome beside the badge; dims + no hit-testing over copy. */
+      .chrome-dock {
+        top: max(6px, env(safe-area-inset-top));
+        right: calc(6px + 56px + 8px);
+        bottom: auto;
+        left: auto;
+        z-index: 57;
+        transition: opacity .2s ease, visibility .2s ease;
+        pointer-events: auto;
+      }
+      .chrome-dock.is-dim {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        pointer-events: none !important;
+      }
+      .chrome-dock.is-dim button {
+        pointer-events: none !important;
+      }
+      .chrome-dock button {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        padding: 0;
+        border-radius: 50%;
+      }
+      .chrome-dock .theme-label { display: none; }
+      html:not([data-theme="dark"]) .chrome-dock .theme-ic-moon { display: block; }
+      html[data-theme="dark"] .chrome-dock .theme-ic-sun { display: block; }
+      .copy-email, .inline-go {
+        min-height: 44px;
+        padding: 10px 0;
+      }
+    }
+    @media (max-width: 360px) {
+      .nav-tags { right: 118px; gap: 2px; }
+      .nav-tags button { font-size: 8px; padding: 0 4px; }
+      .wordmark { height: 26px; }
+      .hero-copy .sub { max-width: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .wordmark, .accent, .nav-tags button { opacity: 1; transform: none; clip-path: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div id="sec-progress" aria-hidden="true">
+    <div class="sec-progress-track"><div class="sec-progress-fill" id="sec-progress-fill"></div></div>
+    <div class="sec-progress-dots" id="sec-progress-dots">
+      <span data-sec="home"></span>
+      <span data-sec="experience"></span>
+      <span data-sec="projects"></span>
+      <span data-sec="about"></span>
+    </div>
+  </div>
+
+  <div class="phone-chrome-bar" aria-hidden="true"></div>
+  <nav class="nav-tags" aria-label="Primary">
+    <button type="button" data-go="home" aria-label="Home"><span class="path">~/</span>Home</button>
+    <button type="button" data-go="experience" aria-label="Experience"><span class="path">~/</span>Experience</button>
+    <button type="button" data-go="projects" aria-label="Projects"><span class="path">~/</span>Projects</button>
+    <button type="button" data-go="about" aria-label="About Me"><span class="path">~/</span>About Me</button>
+  </nav>
+
+  <div class="badge" id="id-card" role="button" tabindex="0" aria-expanded="true" aria-labelledby="badge-name badge-role-text badge-id-text">
+    <div class="lanyard" aria-hidden="true"><span class="clip"></span></div>
+    <div class="badge-card">
+      <div class="badge-slot" aria-hidden="true"></div>
+      <div class="badge-sheen" aria-hidden="true"></div>
+      <div class="badge-body">
+        <div class="badge-photo" id="badge-photo">
+          <span id="badge-mono" aria-hidden="true">STR</span>
+          <img id="badge-img" src="./assets/photo-288.jpg" srcset="./assets/photo-144.webp 144w, ./assets/photo-288.webp 288w, ./assets/photo.jpg 600w" sizes="72px" alt="Sai Tarun Reddy" width="288" height="352" decoding="async" />
+        </div>
+        <div>
+          <strong id="badge-name">Sai Tarun Reddy</strong>
+          <span class="badge-role" id="badge-role-text">SOFTWARE ENGINEER, AI/ML</span>
+          <span class="badge-id" id="badge-id-text">ID ENG-STR-2026</span>
+        </div>
+      </div>
+      <div class="badge-strip" aria-hidden="true"></div>
+      <div class="badge-chips">
+        <a href="https://www.linkedin.com/in/esaitarun" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn"><img src="./assets/icons/linkedin.svg" width="22" height="22" alt="" /><span aria-hidden="true">in</span></a>
+        <a href="mailto:saitarunreddye@gmail.com" aria-label="Email" title="Email"><img src="./assets/icons/gmail.svg" width="22" height="22" alt="" /><span aria-hidden="true">mail</span></a>
+        <a href="https://github.com/saitarunreddye" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub"><img src="./assets/icons/github.svg" width="22" height="22" alt="" /><span aria-hidden="true">git</span></a>
+        <a href="./resume/Sai_Tarun_Reddy_Resume_AI.pdf?v=a450341c" download aria-label="Resume" title="Resume"><svg class="file-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="#1e1e1e" d="M6 2h9l5 5v15H6z"/><path fill="#f3f3f3" d="M15 2v5h5"/></svg><span aria-hidden="true">Resume</span></a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+  <section id="home">
+    <div id="viewport">
+      <div id="stage">
+        <div class="gutter" aria-hidden="true">01<br>02<br>03<br>04<br>05<br>06<br>07<br>08<br>09<br>10<br>11<br>12<br>13<br>14<br>15<br>16<br>17<br>18<br>19<br>20<br>21<br>22<br>23<br>24<br>25<br>26<br>27<br>28<br>29<br>30<br>31<br>32</div>
+        <svg class="wordmark" id="wordmark" viewBox="0 0 1100 160" preserveAspectRatio="xMinYMid meet" aria-hidden="true">
+          <defs>
+            <linearGradient id="wm" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="currentColor" />
+              <stop offset="1" stop-color="currentColor" />
+            </linearGradient>
+          </defs>
+          <text x="0" y="128" textLength="1100" lengthAdjust="spacingAndGlyphs" font-size="92" fill="url(#wm)">SAI TARUN REDDY</text>
+        </svg>
+        <p class="accent" id="accent">Software Engineer, AI/ML</p>
+        <div id="world">
+          <div id="laptop" aria-hidden="true">
+            <div class="lid">
+              <div class="screen">
+                <canvas id="net" aria-hidden="true"></canvas>
+                <div class="scanlines" aria-hidden="true"></div>
+                <div class="hud" id="hud" aria-hidden="true">
+                  <svg class="eval-ring" id="eval-ring" viewBox="0 0 80 80">
+                    <circle class="track" cx="40" cy="40" r="32" />
+                    <circle class="prog" cx="40" cy="40" r="32" />
+                    <text x="40" y="38" text-anchor="middle">1.000</text>
+                    <text x="40" y="52" text-anchor="middle">9/9</text>
+                  </svg>
+                  <p class="boot-log" id="boot-log">eval 0.778 to 1.000<span class="caret"></span></p>
+                </div>
+              </div>
+            </div>
+            <div class="base"></div>
+          </div>
+        </div>
+        <div class="hero-copy">
+          <h1>Sai Tarun Reddy</h1>
+          <p class="sub">I spent three years shipping production payment, streaming, and retail backends before turning that same systems discipline onto local LLM agents, evaluation loops, and decentralized AI research.</p>
+          <p class="hero-links">
+            <a href="https://github.com/saitarunreddye" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h4M4 8h8M5 13h6" /><circle cx="4" cy="3" r="1.2" /><circle cx="8" cy="8" r="1.2" /><circle cx="11" cy="13" r="1.2" /></svg>GitHub</a>
+            <a href="https://www.linkedin.com/in/esaitarun" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1" /><path d="M5 7v5M5 5v.5M8 12V8.5a2 2 0 0 1 3 1.8V12" /></svg>LinkedIn</a>
+            <a href="mailto:saitarunreddye@gmail.com"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="4" width="12" height="9" /><path d="M2 4l6 5 6-5" /></svg>Email</a>
+            <a href="./resume/Sai_Tarun_Reddy_Resume_AI.pdf?v=a450341c" download><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h6l3 3v9H4z" /><path d="M10 2v4h4M6 10h4M6 12h3" /></svg>Resume</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section" id="experience">
+    <div class="sec-kicker"><span class="sec-num">02</span><span>// experience</span><span class="sec-rule"></span></div>
+    <p class="prompt">$ ls ~/experience</p>
+    <h2>Experience</h2>
+    <p class="lead">Professional software engineering roles. Personal systems and research are in Projects.</p>
+    <div class="work-list git-graph">
+      <article class="commit open reveal">
+        <button type="button" class="commit-head" aria-expanded="true">commit a2z · Software Engineer · Jun 2026 to Present</button>
+        <div class="ticket">
+          <p class="ticket-bar">~/experience/a2z.yml</p>
+          <div class="t-row"><span class="t-lab">COMPANY</span><div class="t-val"><strong>A2Z Wireless Wholesale Inc.</strong></div></div>
+          <div class="t-row"><span class="t-lab">ROLE</span><div class="t-val">Software Engineer</div></div>
+          <div class="t-row"><span class="t-lab">DATES</span><div class="t-val">Jun 2026 to Present</div></div>
+          <div class="t-row"><span class="t-lab">STACK</span><div class="t-val"><span class="chips"><span>PostgreSQL</span><span>MySQL</span><span>ETL</span></span></div></div>
+          <div class="t-row"><span class="t-lab">SCOPE</span><div class="t-val">Backend APIs and schema for a multi-location retail platform consolidating sales, inventory, employees, and invoicing.</div></div>
+          <div class="t-row"><span class="t-lab">OUTCOME</span><div class="t-val"><ul>
+            <li>PostgreSQL/MySQL schema for the multi-location retail platform.</li>
+            <li>POS/inventory workflows, ETL pipelines, and cross-store manager dashboards.</li>
+          </ul></div></div>
+        </div>
+      </article>
+      <article class="commit open reveal">
+        <button type="button" class="commit-head" aria-expanded="true">commit utilyze · Software Engineer · Sep 2025 to Jun 2026</button>
+        <div class="ticket">
+          <p class="ticket-bar">~/experience/utilyze.yml</p>
+          <div class="t-row"><span class="t-lab">COMPANY</span><div class="t-val"><strong>Utilyze, Inc.</strong></div></div>
+          <div class="t-row"><span class="t-lab">ROLE</span><div class="t-val">Software Engineer</div></div>
+          <div class="t-row"><span class="t-lab">DATES</span><div class="t-val">Sep 2025 to Jun 2026</div></div>
+          <div class="t-row"><span class="t-lab">STACK</span><div class="t-val"><span class="chips"><span>React</span><span>Node.js</span><span>Plaid</span></span></div></div>
+          <div class="t-row"><span class="t-lab">SCOPE</span><div class="t-val">v1 utility bill-payment app with card and crypto rails, plus data-handling for leak-risk ML models.</div></div>
+          <div class="t-row"><span class="t-lab">OUTCOME</span><div class="t-val"><ul>
+            <li>Shipped v1 utility bill-payment app (React, Node.js) with card/crypto blockchain on/off-ramps, step-by-step payment validation, Plaid bank linking, and a real-time transaction dashboard.</li>
+            <li>Built data-handling logic feeding gas/water meter and operational data into Helios and Aqueduct leak-risk ML models.</li>
+          </ul></div></div>
+        </div>
+      </article>
+      <article class="commit open reveal">
+        <button type="button" class="commit-head" aria-expanded="true">commit incentives · Software Engineer · Apr 2021 to May 2023</button>
+        <div class="ticket">
+          <p class="ticket-bar">~/experience/incentives.yml</p>
+          <div class="t-row"><span class="t-lab">COMPANY</span><div class="t-val"><strong>Incentives Software Pvt Ltd</strong></div></div>
+          <div class="t-row"><span class="t-lab">ROLE</span><div class="t-val">Software Engineer</div></div>
+          <div class="t-row"><span class="t-lab">DATES</span><div class="t-val">Apr 2021 to May 2023</div></div>
+          <div class="t-row"><span class="t-lab">STACK</span><div class="t-val"><span class="chips"><span>React</span><span>TypeScript</span><span>WebRTC</span><span>Twilio</span><span>Firebase</span><span>Docker</span></span></div></div>
+          <div class="t-row"><span class="t-lab">SCOPE</span><div class="t-val">PacPost Live: React/TypeScript web plus native macOS/iPad clients on shared REST APIs.</div></div>
+          <div class="t-row"><span class="t-lab">OUTCOME</span><div class="t-val"><ul>
+            <li>WebRTC, Twilio video, chat, and Firebase MFA/RBAC (50 participants at 200 to 500 ms latency).</li>
+            <li>Rewrote reporting SQL (40% faster) and built Jenkins/GitHub Actions/Docker CI/CD (2 days to 2 hours releases).</li>
+          </ul></div></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="page-section" id="projects">
+    <div class="sec-kicker"><span class="sec-num">03</span><span>// projects</span><span class="sec-rule"></span></div>
+    <p class="prompt prompt-type">$ ls ~/projects</p>
+    <h2>Projects</h2>
+    <p class="lead">Systems and research. Tap a card to flip it over.</p>
+    <div class="proj-list" id="project-list"></div>
+  </section>
+
+  <section class="page-section" id="about">
+    <div class="sec-kicker"><span class="sec-num">04</span><span>// about me</span><span class="sec-rule"></span></div>
+    <p class="prompt">$ cat ~/about-me.md</p>
+    <h2>About Me</h2>
+    <div class="about-hero">
+      <figure class="monitor-frame">
+        <picture>
+          <source type="image/webp" srcset="./assets/photo-portrait-400.webp 400w, ./assets/photo-portrait-800.webp 800w" sizes="(max-width: 700px) 70vw, 240px" />
+          <img src="./assets/photo-portrait-400.jpg" srcset="./assets/photo-portrait-400.jpg 400w, ./assets/photo-portrait-800.jpg 800w" sizes="(max-width: 700px) 70vw, 240px" width="400" height="500" alt="Sai Tarun Reddy" loading="eager" fetchpriority="high" decoding="async" />
+        </picture>
+        <figcaption>STR · engineer.id</figcaption>
+      </figure>
+      <div class="about-copy">
+        <p>I go by Tarun. I spent three years shipping production payment, streaming, and retail backends, then moved into machine learning and AI over the past year. I build local LLM agents and evaluation loops, and I write research on decentralized AI. I care about what happens when a system is under a real benchmark: watching where it breaks, and making the fix stick. I am currently a Software Engineer at A2Z Wireless, and I am open to Software Engineer, AI/ML roles.</p>
+        <p>Job history is in <button type="button" class="inline-go" data-go="experience">Experience</button>. Side systems and research are in <button type="button" class="inline-go" data-go="projects">Projects</button>.</p>
+        <p><button type="button" class="copy-email" id="copy-email">Copy email</button></p>
+      </div>
+    </div>
+
+    <h3>## skills</h3>
+    <p class="skill-hint">Tap a skill to see where it shows up.</p>
+    <svg class="skill-graph" id="skill-graph" viewBox="0 0 960 640" role="img" aria-label="Skill connections">
+      <g class="edges" aria-hidden="true"></g>
+      <g class="leaders" aria-hidden="true"></g>
+      <g class="nodes"></g>
+    </svg>
+    <div class="skill-fallback" id="skill-fallback"></div>
+    <div class="skill-grid">
+      <section>
+        <h4>Languages</h4>
+        <p>Python, TypeScript, SQL</p>
+      </section>
+      <section>
+        <h4>ML / AI</h4>
+        <p>PyTorch, Transformers, LLM agents, Ollama, OpenAI API, INT4, LoRA, FAISS, RAG, eval loops, distillation</p>
+      </section>
+      <section>
+        <h4>Backend / infra</h4>
+        <p>FastAPI, Node.js, REST APIs, PostgreSQL, Docker, CI/CD, ETL</p>
+      </section>
+    </div>
+
+    <h3>## research</h3>
+    <p><strong>Strata</strong> · Research. Usage-backed data attribution for decentralized AI. CPU studies cut adversary reward leakage from 21.19% to 0.82% (digits) and from 26.3% to 2.3% (2.59M-parameter Transformer on WikiText-2).</p>
+    <p><strong>Pocket Referee</strong> · Research. Smartphones as micro-bonded forward-only verifiers. CPU prototype (612,516-parameter Transformer, 5 seeds) caught tested gross attacks at a 0.0128 honest alert rate, Spearman 0.9905 against exact leave-one-out attribution.</p>
+    <p><strong>Samantha</strong> · Live 9-fixture pass rate 0.778 to 1.000 (7/9 to 9/9) via the eval/improve loop, not distilled weights. Coding 4/4.</p>
+
+    <h3>## education</h3>
+    <p>M.S. in Information Systems, Cleveland State University (Apr 2023 to May 2025)</p>
+    <p>B.Tech in Computer Science &amp; Engineering, JNTU Hyderabad (Aug 2017 to May 2022)</p>
+    <p>AWS Certified Developer Associate · Azure Developer Associate (AZ-204)</p>
+
+    <p class="cta-row"><a href="./resume/Sai_Tarun_Reddy_Resume_AI.pdf?v=a450341c" download>Download resume (PDF)</a></p>
+  </section>
+
+  <footer class="get-in-touch" id="contact">
+    <div class="sec-kicker"><span class="sec-num">05</span><span>// get in touch</span><span class="sec-rule"></span></div>
+    <h2>Get in touch</h2>
+    <p class="lead">Open to Software Engineer, AI/ML roles.</p>
+    <div class="touch-links">
+      <a class="primary" href="mailto:saitarunreddye@gmail.com">Email</a>
+      <a href="tel:+19402850439" aria-label="Phone +1 (940) 285-0439"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 2.5h3l1 3-1.5 1.5a9 9 0 0 0 4 4L11.5 9.5l3 1v3A1.5 1.5 0 0 1 13 15 11.5 11.5 0 0 1 1 3a1.5 1.5 0 0 1 2.5-.5z" /></svg>+1 (940) 285-0439</a>
+      <a href="./resume/Sai_Tarun_Reddy_Resume_AI.pdf?v=a450341c" download>Resume</a>
+      <a href="https://github.com/saitarunreddye" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h4M4 8h8M5 13h6" /><circle cx="4" cy="3" r="1.2" /><circle cx="8" cy="8" r="1.2" /><circle cx="11" cy="13" r="1.2" /></svg>GitHub</a>
+      <a href="https://www.linkedin.com/in/esaitarun" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" rx="1" /><path d="M5 7v5M5 5v.5M8 12V8.5a2 2 0 0 1 3 1.8V12" /></svg>LinkedIn</a>
+    </div>
+  </footer>
+  </main>
+
+  <div class="overlay" id="term-overlay" hidden>
+    <div class="term-shell" id="term-panel" role="dialog" aria-modal="true" aria-label="Terminal" tabindex="-1">
+      <button class="close" type="button" data-close>Close</button>
+      <div class="out" id="term-out"></div>
+      <form id="term-form">
+        <span>$</span>
+        <input id="term-in" autocomplete="off" spellcheck="false" aria-label="Terminal command" />
+      </form>
+    </div>
+  </div>
+
+  <div class="chrome-dock">
+    <button type="button" id="theme-toggle" aria-label="Toggle color theme">
+      <svg class="theme-ic theme-ic-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 2.5a9.5 9.5 0 1 0 5 17.1 8 8 0 1 1-5-17.1z"/></svg>
+      <svg class="theme-ic theme-ic-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+      <span class="theme-label">theme</span>
+    </button>
+  </div>
+  <div class="toast" id="toast" role="status">Copied saitarunreddye@gmail.com</div>
+
+  <script>
+    const STAGE_W = 1440, STAGE_H = 810, DIVE_MS = 1700;
+    const SPRING = "cubic-bezier(.3,1.45,.4,1)";
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) document.documentElement.setAttribute("data-reduced", "1");
+
+    const CASES = [
+      {
+        name: "Samantha",
+        slug: "samantha",
+        type: "Personal R&D",
+        stack: ["Python", "Ollama", "qwen3.5:4b"],
+        summary: "Local voice-first LLM agent with a 9-fixture live eval and an offline multi-teacher distillation pipeline.",
+        stats: [["live eval", "1.000"], ["fixtures", "9/9"], ["coding", "4/4"]],
+        steps: [
+          { h: "What it is", p: "Local voice-first LLM agent. Stack: Python, Ollama, qwen3.5:4b." },
+          { h: "How it works", p: "Voice in, local model, response.", vis: "samantha-flow" },
+          { h: "How it was measured", p: "9-fixture live eval." },
+          { h: "The loop", p: "Live pass rate 0.778 to 1.000 (7/9 to 9/9) via the eval/improve loop, not distilled weights. Coding held 4/4.", vis: "samantha-loop" },
+          { h: "Offline track", p: "Offline multi-teacher distillation pipeline, kept as a separate track from the live eval/improve loop.", vis: "samantha-distill" }
+        ]
+      },
+      {
+        name: "Support-Ticket RAG Chatbot",
+        slug: "rag-chatbot",
+        type: "Personal R&D",
+        stack: ["Python", "Flask", "FAISS", "gpt-4o-mini"],
+        summary: "Prototype embedding HubSpot support tickets into a FAISS index and answering queries with gpt-4o-mini.",
+        github: "https://github.com/saitarune-droid/hubspot-ai-chatbot-prototype",
+        githubLabel: "GitHub",
+        steps: [
+          { h: "What it is", p: "Prototype RAG system for HubSpot support tickets." },
+          { h: "How it was built", p: "Embed HubSpot support tickets into a FAISS index." },
+          { h: "How it answers", p: "Queries are answered with gpt-4o-mini over the indexed tickets." },
+          { h: "Result", p: "Public GitHub prototype for retrieval-augmented answers over indexed support tickets." }
+        ]
+      },
+      {
+        name: "GroundTab",
+        slug: "groundtab",
+        type: "Production",
+        stack: ["Python", "PostgreSQL", "FastAPI", "Next.js"],
+        summary: "Ohio local-government bid-tabulation pipeline parsing bid PDFs, matching line items to ODOT item codes, and serving them via API and web app.",
+        stats: [["counties", "77"], ["bids", "1,837"], ["line items", "32,492"]],
+        visit: "https://demo.groundtab.com",
+        visitLabel: "Visit GroundTab",
+        steps: [
+          { h: "What it is", p: "Ohio local-government bid-tabulation pipeline." },
+          { h: "Parse", p: "Parse bid PDFs." },
+          { h: "Match", p: "Match line items to ODOT item codes." },
+          { h: "Serve", p: "Serve them via API and web app." },
+          { h: "Result", p: "77 counties, 1,837 bids, 32,492 line items. Matcher 98.1% (354/361 at 0.85+ confidence)." }
+        ]
+      },
+      {
+        name: "Strata",
+        slug: "strata",
+        type: "Research",
+        stack: ["PyTorch", "Protocol design"],
+        summary: "Usage-backed data attribution for decentralized AI, routing verified inference fees from the serving checkpoint back to data shards.",
+        stats: [["digits leakage", "0.82%"], ["WikiText-2 leakage", "2.3%"]],
+        steps: [
+          { h: "Framing", p: "The internet is decentralized. Why not AI?" },
+          { h: "Problem", p: "Who gets credit and paid for data in decentralized AI." },
+          { h: "Idea", p: "Usage-backed data attribution. Verified inference fees route from the serving checkpoint back to data shards.", vis: "strata-fees" },
+          { h: "How it was tested", p: "CPU studies." },
+          { h: "Results", p: "Adversary reward leakage 21.19% to 0.82% in CPU digits studies. Leakage 26.3% to 2.3% on a 2.59M-parameter Transformer on WikiText-2." }
+        ]
+      },
+      {
+        name: "Pocket Referee",
+        slug: "pocket-referee",
+        type: "Research",
+        stack: ["PyTorch", "INT4", "LoRA"],
+        summary: "Idle, charging smartphones as micro-bonded forward-only verifiers and zeroth-order attribution auditors for decentralized AI training.",
+        stats: [["honest alert rate", "0.0128"], ["Spearman", "0.9905"]],
+        steps: [
+          { h: "Framing", p: "The internet is decentralized. Why not AI?" },
+          { h: "Problem", p: "Who verifies training in decentralized AI." },
+          { h: "Idea", p: "Idle, charging smartphones as micro-bonded forward-only verifiers and zeroth-order attribution auditors for decentralized AI training.", vis: "pocket-phones" },
+          { h: "How it was tested", p: "CPU prototype. 612,516-parameter Transformer. 5 seeds." },
+          { h: "Results", p: "Caught tested gross attacks at a 0.0128 honest alert rate. Spearman 0.9905 against exact leave-one-out attribution." }
+        ]
+      }
+    ];
+
+    const visSvg = {
+      "samantha-flow": '<svg class="vis" viewBox="0 0 520 90" aria-hidden="true"><rect class="box" x="8" y="28" width="120" height="40" rx="2"/><text x="68" y="53" text-anchor="middle">voice in</text><path class="wire flow" d="M132 48 H188"/><circle class="pulse" cx="188" cy="48" r="5" fill="var(--accent)"/><rect class="box" x="196" y="20" width="160" height="56" rx="2"/><text x="276" y="44" text-anchor="middle">local model</text><text x="276" y="60" text-anchor="middle">qwen3.5:4b</text><path class="wire flow" d="M360 48 H416"/><rect class="box" x="420" y="28" width="92" height="40" rx="2"/><text x="466" y="53" text-anchor="middle">response</text></svg>',
+      "samantha-loop": '<svg class="vis" viewBox="0 0 280 180" aria-hidden="true"><ellipse class="loop" cx="140" cy="90" rx="88" ry="58"/><text x="140" y="86" text-anchor="middle">eval / improve</text><text x="140" y="104" text-anchor="middle">0.778 to 1.000</text><text x="140" y="24" text-anchor="middle">9-fixture live</text><text x="140" y="168" text-anchor="middle">coding 4/4</text></svg>',
+      "samantha-distill": '<svg class="vis" viewBox="0 0 520 70" aria-hidden="true"><rect class="box" x="8" y="16" width="504" height="40" rx="2"/><text x="260" y="41" text-anchor="middle">offline multi-teacher distillation</text></svg>',
+      "strata-fees": '<svg class="vis" viewBox="0 0 520 160" aria-hidden="true"><rect class="box" x="170" y="8" width="180" height="36" rx="2"/><text x="260" y="31" text-anchor="middle">serving checkpoint</text><path class="wire flow" d="M260 44 L80 110"/><path class="wire flow" d="M260 44 L260 110"/><path class="wire flow" d="M260 44 L440 110"/><rect class="box" x="16" y="112" width="128" height="32" rx="2"/><text x="80" y="133" text-anchor="middle">data shard</text><rect class="box" x="196" y="112" width="128" height="32" rx="2"/><text x="260" y="133" text-anchor="middle">data shard</text><rect class="box" x="376" y="112" width="128" height="32" rx="2"/><text x="440" y="133" text-anchor="middle">data shard</text></svg>',
+      "pocket-phones": '<svg class="vis" viewBox="0 0 520 150" aria-hidden="true"><rect class="box" x="196" y="8" width="128" height="36" rx="2"/><text x="260" y="31" text-anchor="middle">training work</text><path class="wire flow" d="M80 92 V48 H196"/><path class="wire flow" d="M260 44 V92"/><path class="wire flow" d="M440 92 V48 H324"/><rect class="box pulse" x="40" y="96" width="80" height="44" rx="4"/><text x="80" y="116" text-anchor="middle">phone</text><text x="80" y="130" text-anchor="middle">charging</text><rect class="box pulse" x="220" y="96" width="80" height="44" rx="4"/><text x="260" y="116" text-anchor="middle">phone</text><text x="260" y="130" text-anchor="middle">charging</text><rect class="box pulse" x="400" y="96" width="80" height="44" rx="4"/><text x="440" y="116" text-anchor="middle">phone</text><text x="440" y="130" text-anchor="middle">charging</text></svg>'
+    };
+
+    const stage = document.getElementById("stage");
+    const laptop = document.getElementById("laptop");
+    const badge = document.getElementById("id-card");
+    const canvas = document.getElementById("net");
+    const ctx = canvas.getContext("2d");
+    let lastFocus = null;
+    let homeOn = true;
+
+    function isMobile() { return innerWidth <= 820; }
+    function isPhone() { return innerWidth <= 480; }
+    let phoneLayoutH = 0;
+    function phoneStableH() {
+      // Lock to large viewport height so URL-bar collapse never reflows Home.
+      if (!phoneLayoutH) phoneLayoutH = window.innerHeight || 0;
+      return phoneLayoutH || window.innerHeight || 1;
+    }
+    function fitLaptop() {
+      if (!isMobile()) return;
+      const vv = window.visualViewport;
+      const vh = isPhone()
+        ? phoneStableH()
+        : ((vv && vv.height) ? vv.height : window.innerHeight);
+      const copy = document.querySelector(".hero-copy");
+      const stageEl = document.getElementById("stage");
+      const stageTop = stageEl ? stageEl.getBoundingClientRect().top : 0;
+      const copyBottom = copy ? copy.getBoundingClientRect().bottom : 180;
+      if (isPhone()) {
+        const gap = 16;
+        const top = Math.max(8, copyBottom - stageTop + gap);
+        const h = Math.max(140, Math.min(vh * 0.28, 210));
+        laptop.style.top = top + "px";
+        laptop.style.bottom = "auto";
+        laptop.style.height = h + "px";
+        laptop.style.left = "5%";
+        laptop.style.right = "5%";
+        laptop.style.width = "auto";
+        if (stageEl) stageEl.style.height = Math.ceil(top + h + 28) + "px";
+        const home = document.getElementById("home");
+        if (home) home.style.minHeight = "0";
+        if (typeof drawNet === "function") drawNet();
+      } else {
+        laptop.style.top = "";
+        laptop.style.bottom = "";
+        laptop.style.left = "";
+        laptop.style.right = "";
+        laptop.style.width = "";
+        if (stageEl) stageEl.style.height = "";
+        const home = document.getElementById("home");
+        if (home) home.style.minHeight = "";
+        const hud = 88;
+        const avail = vh - copyBottom - hud * 0.15 - 8;
+        const h = Math.max(120, Math.min(avail - 10, vh * 0.30));
+        laptop.style.height = h + "px";
+      }
+      laptop.style.transform = "none";
+      document.getElementById("world").style.perspective = "none";
+    }
+    function pose() {
+      if (isMobile()) {
+        stage.style.transform = "none";
+        stage.style.width = "100%";
+        stage.style.height = "100%";
+        stage.style.left = "0";
+        stage.style.top = "0";
+        fitLaptop();
+        return;
+      }
+      stage.style.width = STAGE_W + "px";
+      stage.style.height = STAGE_H + "px";
+      const home = document.getElementById("home");
+      const vw = home.clientWidth, vh = home.clientHeight;
+      const vl = 40, vr = 40, vt = 20, vb = 20;
+      const aw = vw - vl - vr, ah = vh - vt - vb;
+      const s = Math.min(aw / STAGE_W, ah / STAGE_H);
+      const x = vl + (aw - STAGE_W * s) / 2;
+      const y = vt + (ah - STAGE_H * s) / 2;
+      stage.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(" + s + ")";
+      fitLaptop();
+    }
+    let poseRaf = 0, poseTrail = 0, lastPoseKey = "";
+    let lastResizeW = 0, lastResizeH = 0;
+    function poseLight() {
+      // Phones: key on width only so URL-bar height changes never re-pose.
+      const key = isPhone()
+        ? ("p" + innerWidth)
+        : ((isMobile() ? "m" : "d") + innerWidth + "x" + innerHeight);
+      if (key === lastPoseKey) return;
+      lastPoseKey = key;
+      if (isMobile()) {
+        stage.style.transform = "none";
+        stage.style.width = "100%";
+        // Phone stage height is owned by fitLaptop (content-sized). Never smash
+        // it to 100% or Home collapses and Experience jumps at the boundary.
+        if (!isPhone()) stage.style.height = "100%";
+        return;
+      }
+      stage.style.width = STAGE_W + "px";
+      stage.style.height = STAGE_H + "px";
+      const home = document.getElementById("home");
+      const vw = home.clientWidth, vh = home.clientHeight;
+      const vl = 40, vr = 40, vt = 20, vb = 20;
+      const aw = vw - vl - vr, ah = vh - vt - vb;
+      const s = Math.min(aw / STAGE_W, ah / STAGE_H);
+      const x = vl + (aw - STAGE_W * s) / 2;
+      const y = vt + (ah - STAGE_H * s) / 2;
+      stage.style.transform = "translate3d(" + x + "px," + y + "px,0) scale(" + s + ")";
+    }
+    function scheduleResize() {
+      const w = innerWidth;
+      const h = innerHeight;
+      if (isPhone() && lastResizeW) {
+        const dW = Math.abs(w - lastResizeW);
+        const dH = Math.abs(h - lastResizeH);
+        // Width unchanged: ignore URL-bar height motion (and the restore).
+        if (dW < 1 && dH < 160) {
+          lastResizeH = h;
+          return;
+        }
+        if (dW >= 1) phoneLayoutH = h;
+      } else if (isPhone() && !phoneLayoutH) {
+        phoneLayoutH = h;
+      }
+      lastResizeW = w;
+      lastResizeH = h;
+      document.documentElement.classList.add("resizing");
+      if (!poseRaf) {
+        poseRaf = requestAnimationFrame(function () {
+          poseRaf = 0;
+          poseLight();
+        });
+      }
+      window.clearTimeout(poseTrail);
+      poseTrail = window.setTimeout(function () {
+        document.documentElement.classList.remove("resizing");
+        lastPoseKey = "";
+        pose();
+        drawNet();
+        layoutSkills();
+        if (typeof equalizePhoneProjCards === "function") equalizePhoneProjCards();
+        if (spaceTight && spaceTight() && badgeExpanded) setBadge(false, false);
+        else if (typeof applyStrap === "function") applyStrap(typeof cardY === "function" ? cardY() : 0);
+      }, 120);
+    }
+
+    function extraLinks(c) {
+      const bits = [];
+      if (c.visit) bits.push("<a class='ext-link' href='" + c.visit + "' target='_blank' rel='noopener'>" + (c.visitLabel || "Visit") + "</a>");
+      if (c.github) bits.push("<a class='ext-link' href='" + c.github + "' target='_blank' rel='noopener noreferrer'>" + (c.githubLabel || "GitHub") + "</a>");
+      return bits.join("");
+    }
+    function statHtml(pair) {
+      const raw = String(pair[1]).replace(/,/g, "").replace(/%/g, "");
+      const isNum = /^\d+(\.\d+)?$/.test(raw);
+      if (isNum && !reduced) return "<div>" + pair[0] + "<b data-count='" + raw + "' data-fmt='" + pair[1] + "'>0</b></div>";
+      return "<div>" + pair[0] + "<b>" + pair[1] + "</b></div>";
+    }
+    function stepHtml(step, i) {
+      return "<article class='story-step' data-step='" + i + "'><h3>" + step.h + "</h3><p>" + step.p + "</p>" + (step.vis && visSvg[step.vis] ? visSvg[step.vis] : "") + "</article>";
+    }
+    function renderProjects() {
+      const root = document.getElementById("project-list");
+      const oddLast = CASES.length % 2 === 1;
+      root.innerHTML = CASES.map(function (c, i) {
+        const lastOdd = oddLast && i === CASES.length - 1 ? " is-last-odd" : "";
+        const backId = "story-" + c.slug;
+        return "<article class='proj-card" + lastOdd + "' id='proj-" + c.slug + "'>" +
+          "<div class='proj-scene'>" +
+          "<div class='proj-flip'>" +
+          "<div class='proj-front'>" +
+          "<button type='button' class='proj-face' aria-expanded='false' aria-controls='" + backId + "' aria-label='Flip " + c.name + " card'>" +
+          "<span class='proj-top'><span class='proj-name'>" + c.name + "</span><span class='t-type'>" + c.type + "</span></span>" +
+          "<span class='proj-tagline'>" + c.summary + "</span>" +
+          "<span class='chips'>" + c.stack.map(function (s) { return "<span>" + s + "</span>"; }).join("") + "</span>" +
+          "<span class='proj-hint'>Tap to flip</span>" +
+          "</button>" +
+          "</div>" +
+          "<div class='proj-back' id='" + backId + "' aria-hidden='true'>" +
+          "<div class='proj-back-bar'>" +
+          "<button type='button' class='proj-close' tabindex='-1' aria-label='Flip " + c.name + " back'>X</button>" +
+          "</div>" +
+          "<div class='proj-back-scroll'>" +
+          "<div class='proj-top'><span class='proj-name'>" + c.name + "</span><span class='t-type'>" + c.type + "</span></div>" +
+          "<p class='proj-summary'>" + c.summary + "</p>" +
+          "<div class='chips'>" + c.stack.map(function (s) { return "<span>" + s + "</span>"; }).join("") + "</div>" +
+          (c.stats ? "<div class='proj-stats'>" + c.stats.map(statHtml).join("") + "</div>" : "") +
+          "<div class='story-wrap'><div class='story-clip'><div class='story'>" +
+          c.steps.map(stepHtml).join("") +
+          "<div class='why-slot' hidden><h3>Why I built it</h3></div>" +
+          "</div></div></div>" +
+          "<div class='proj-actions'>" + (extraLinks(c) || "<span aria-hidden='true'></span>") + "</div>" +
+          "</div></div>" +
+          "</div></div></article>";
+      }).join("");
+    }
+
+    let cardBusyUntil = 0;
+    function cardBusy() { return performance.now() < cardBusyUntil; }
+    function lockCards(ms) { cardBusyUntil = performance.now() + (ms || 450); }
+    function navClearTop() {
+      const bar = document.querySelector(".phone-chrome-bar");
+      if (isPhone() && bar) {
+        const br = bar.getBoundingClientRect();
+        if (br.height > 0) return Math.ceil(br.bottom + 8);
+      }
+      const nav = document.querySelector(".nav-tags");
+      const bottom = nav ? nav.getBoundingClientRect().bottom : 56;
+      return Math.ceil(bottom + 12);
+    }
+    function setCardA11y(card, open) {
+      const face = card.querySelector(".proj-face");
+      const back = card.querySelector(".proj-back");
+      const closeBtn = card.querySelector(".proj-close");
+      const front = card.querySelector(".proj-front");
+      if (face) {
+        face.setAttribute("aria-expanded", open ? "true" : "false");
+        face.tabIndex = open ? -1 : 0;
+      }
+      if (back) back.setAttribute("aria-hidden", open ? "false" : "true");
+      if (front) front.setAttribute("aria-hidden", open ? "true" : "false");
+      if (closeBtn) closeBtn.tabIndex = open ? 0 : -1;
+    }
+    function keepCardOnScreen(card) {
+      if (!card) return;
+      const clear = navClearTop();
+      const r = card.getBoundingClientRect();
+      if (r.top < clear) {
+        window.scrollBy({ top: r.top - clear, left: 0, behavior: "auto" });
+      } else if (r.bottom > innerHeight - 12) {
+        window.scrollBy({ top: r.bottom - innerHeight + 12, left: 0, behavior: "auto" });
+      }
+    }
+    function collapseCard(card, opts) {
+      if (!card || !card.classList.contains("is-open")) return;
+      const silent = opts && opts.silent;
+      if (!silent) lockCards(reduced ? 200 : 560);
+      const wrap = card.querySelector(".story-wrap");
+      if (wrap) {
+        wrap.classList.remove("open");
+        wrap.querySelectorAll(".story-step").forEach(function (el) { el.classList.remove("in"); });
+      }
+      const scroll = card.querySelector(".proj-back-scroll");
+      if (scroll) scroll.scrollTop = 0;
+      card.classList.remove("is-open");
+      setCardA11y(card, false);
+      const face = card.querySelector(".proj-face");
+      if (face && !silent) {
+        try { face.focus({ preventScroll: true }); } catch (e) { face.focus(); }
+      }
+      window.requestAnimationFrame(function () {
+        keepCardOnScreen(card);
+        equalizePhoneProjCards();
+      });
+    }
+    function openCard(slug, scroll) {
+      const card = document.getElementById("proj-" + slug);
+      if (!card) return;
+      const opening = !card.classList.contains("is-open");
+      const otherOpen = document.querySelector(".proj-card.is-open:not(#proj-" + slug + ")");
+      const switching = !!otherOpen && opening;
+      // Busy lock blocks ghost double-taps on the same card; switching to another
+      // card is allowed so one-at-a-time flips stay responsive.
+      if (cardBusy() && !switching) return;
+      document.querySelectorAll(".proj-card.is-open").forEach(function (el) {
+        if (el !== card) collapseCard(el, { silent: true });
+      });
+      if (!opening) { collapseCard(card); return; }
+      lockCards(reduced ? 220 : 580);
+      const wrap = card.querySelector(".story-wrap");
+      card.style.height = "";
+      card.classList.add("is-open", "is-shown");
+      if (wrap) wrap.classList.add("open");
+      setCardA11y(card, true);
+      const closeBtn = card.querySelector(".proj-close");
+      if (closeBtn) {
+        try { closeBtn.focus({ preventScroll: true }); } catch (e) { closeBtn.focus(); }
+      }
+      if (scroll) {
+        window.requestAnimationFrame(function () {
+          keepCardOnScreen(card);
+          window.setTimeout(function () { keepCardOnScreen(card); }, 60);
+        });
+      }
+      if (wrap) {
+        wrap.querySelectorAll(".story-step").forEach(function (el) { el.classList.remove("in"); });
+        requestAnimationFrame(function () {
+          wrap.querySelectorAll(".story-step").forEach(function (el, i) {
+            window.setTimeout(function () { el.classList.add("in"); }, reduced ? 0 : 90 + i * 70);
+          });
+        });
+      }
+      card.querySelectorAll("[data-count]").forEach(function (el) {
+        delete el.dataset.ran;
+        if (typeof countUp === "function") countUp(el);
+      });
+    }
+
+    function goSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (id === "home") {
+        window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
+        return;
+      }
+      let offset = 0;
+      if (isPhone()) {
+        const bar = document.querySelector(".phone-chrome-bar");
+        offset = bar ? Math.ceil(bar.getBoundingClientRect().height) : 82;
+      }
+      const y = el.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top: Math.max(0, y), behavior: reduced ? "auto" : "smooth" });
+    }
+
+    function equalizePhoneProjCards() {
+      const cards = Array.prototype.slice.call(document.querySelectorAll(".proj-card"));
+      // Phone fronts size to content (CSS min-height 160). Never force a taller empty box.
+      cards.forEach(function (c) {
+        if (!c.classList.contains("is-open")) {
+          c.style.height = "";
+          c.style.minHeight = "";
+        }
+      });
+    }
+    renderProjects();
+    window.requestAnimationFrame(function () {
+      equalizePhoneProjCards();
+      window.requestAnimationFrame(equalizePhoneProjCards);
+    });
+
+    function overlayOpen() { return document.getElementById("term-overlay").classList.contains("open"); }
+    function openOverlay(id) {
+      lastFocus = document.activeElement;
+      const wrap = document.getElementById(id);
+      wrap.hidden = false;
+      wrap.classList.add("open");
+      document.body.classList.add("is-overlay");
+      const input = document.getElementById("term-in");
+      // Focus after visibility applies; same-tick focus is ignored while hidden.
+      if (input) {
+        window.requestAnimationFrame(function () {
+          window.requestAnimationFrame(function () {
+            try { input.focus({ preventScroll: true }); } catch (e) { input.focus(); }
+          });
+        });
+      }
+    }
+    function closeOverlays() {
+      document.querySelectorAll(".overlay").forEach(function (o) {
+        o.classList.remove("open");
+        o.hidden = false;
+      });
+      document.body.classList.remove("is-overlay");
+      if (lastFocus) lastFocus.focus();
+    }
+
+    function entrance() {
+      const tags = document.querySelectorAll(".nav-tags button");
+      tags.forEach(function (btn, i) {
+        btn.animate(
+          [{ opacity: 0, transform: "translateY(-24px) scale(.9)" }, { opacity: 1, transform: "none" }],
+          { duration: reduced ? 0 : 520, delay: reduced ? 0 : i * 80, easing: "cubic-bezier(.3,1.5,.5,1)", fill: "forwards" }
+        );
+      });
+      document.getElementById("wordmark").classList.add("is-in");
+      document.getElementById("accent").classList.add("is-in");
+      var ring = document.getElementById("eval-ring");
+      if (ring) ring.classList.add("is-on");
+      if (!reduced && laptop) {
+        if (!isMobile()) {
+          const dive = laptop.animate(
+            [{ transform: "rotateX(28deg) rotateY(-22deg) translateZ(-80px)" }, { transform: "rotateX(14deg) rotateY(-16deg) translateZ(0)" }],
+            { duration: DIVE_MS, easing: "cubic-bezier(.65,0,.35,1)" }
+          );
+          dive.onfinish = function () { dive.cancel(); };
+        } else if (isPhone()) {
+          fitLaptop();
+          const dive = laptop.animate(
+            [{ transform: "translateY(-36px)", opacity: 0.55 }, { transform: "translateY(0)", opacity: 1 }],
+            { duration: 880, easing: "cubic-bezier(.22, 1.2, .36, 1)" }
+          );
+          dive.onfinish = function () { dive.cancel(); fitLaptop(); };
+        }
+      }
+      const face = document.querySelector("#id-card .badge-card");
+      if (face) {
+        const enter = face.animate(
+          [{ transform: "translateY(-28px)" }, { transform: "translateY(0)" }],
+          { duration: reduced ? 0 : 700, delay: reduced ? 0 : 180, easing: SPRING }
+        );
+        enter.onfinish = function () { enter.cancel(); applyStrap(0); };
+        function strapEnter() {
+          syncStrap();
+          if (enter.playState === "running" || enter.pending) requestAnimationFrame(strapEnter);
+          else applyStrap(0);
+        }
+        requestAnimationFrame(strapEnter);
+      }
+    }
+
+    let netRaf = 0, lastNet = 0;
+    function drawNet() {
+      if (!homeOn || document.hidden) return;
+      const big = innerWidth >= 1400;
+      const dpr = big ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+      const cw = Math.min(canvas.clientWidth || 600, big ? 520 : 700);
+      const ch = Math.min(canvas.clientHeight || 340, big ? 300 : 420);
+      const w = Math.floor(cw * dpr);
+      const h = Math.floor(ch * dpr);
+      if (canvas.width !== w) canvas.width = w;
+      if (canvas.height !== h) canvas.height = h;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.strokeStyle = "rgba(255,255,255,.08)";
+      ctx.lineWidth = 1;
+      const step = big ? 40 : 28;
+      for (let x = 0; x < cw; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, ch); ctx.stroke();
+      }
+      for (let y = 0; y < ch; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke();
+      }
+    }
+    function netLoop(t) {
+      if (!homeOn || document.hidden) { netRaf = 0; return; }
+      if (t - lastNet > 400) { lastNet = t; drawNet(); }
+      netRaf = requestAnimationFrame(netLoop);
+    }
+    function startNet() {
+      if (reduced || netRaf) return;
+      drawNet();
+      netRaf = requestAnimationFrame(netLoop);
+    }
+    function stopNet() {
+      if (netRaf) cancelAnimationFrame(netRaf);
+      netRaf = 0;
+    }
+
+    document.querySelectorAll("[data-go]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const go = btn.getAttribute("data-go");
+        closeOverlays();
+        if (go === "studio" || go === "home") goSection("home");
+        else goSection(go);
+      });
+    });
+    document.querySelectorAll("[data-close]").forEach(function (btn) {
+      btn.addEventListener("click", closeOverlays);
+    });
+    document.getElementById("term-overlay").addEventListener("click", function (e) {
+      if (e.target.id === "term-overlay") closeOverlays();
+    });
+    document.getElementById("project-list").addEventListener("mousedown", function (e) {
+      // Stop focus-driven smooth scroll from fighting the flip layout.
+      if (e.target.closest(".proj-face") || e.target.closest(".proj-close")) {
+        e.preventDefault();
+      }
+    });
+    document.getElementById("project-list").addEventListener("click", function (e) {
+      if (e.target.closest("a")) return;
+      const card = e.target.closest(".proj-card");
+      if (!card) return;
+      const slug = card.id.replace("proj-", "");
+      if (e.target.closest(".proj-close")) {
+        e.preventDefault();
+        e.stopPropagation();
+        collapseCard(card);
+        return;
+      }
+      if (e.target.closest(".proj-face")) {
+        e.preventDefault();
+        e.stopPropagation();
+        openCard(slug, true);
+        return;
+      }
+      // Tap the back face (not a link) to flip closed.
+      if (card.classList.contains("is-open") && e.target.closest(".proj-back")) {
+        e.preventDefault();
+        e.stopPropagation();
+        collapseCard(card);
+      }
+    });
+
+    function onKey(e) {
+      if (e.key === "`" && e.target.id !== "term-in") {
+        e.preventDefault();
+        if (document.getElementById("term-overlay").classList.contains("open")) closeOverlays();
+        else { closeOverlays(); openOverlay("term-overlay"); }
+        return;
+      }
+      if (e.key === "Escape") {
+        const opened = document.querySelector(".proj-card.is-open");
+        if (opened && !document.querySelector(".overlay.open")) collapseCard(opened);
+        closeOverlays();
+        setBadge(false, true);
+        return;
+      }
+      if ((e.key === "Enter" || e.key === " ") && document.activeElement === badge) {
+        e.preventDefault();
+        setBadge(!badgeExpanded, true);
+      }
+    }
+    window.addEventListener("keydown", onKey, true);
+    lastResizeW = innerWidth;
+    lastResizeH = innerHeight;
+    if (isPhone()) phoneLayoutH = phoneStableH();
+    window.addEventListener("resize", scheduleResize);
+    window.addEventListener("orientationchange", scheduleResize);
+    if (window.visualViewport) window.visualViewport.addEventListener("resize", scheduleResize);
+
+    pose();
+    startNet();
+    document.getElementById("term-overlay").hidden = false;
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) stopNet(); else if (homeOn) startNet();
+    });
+    const img = document.getElementById("badge-img");
+    if (img) img.addEventListener("error", function () { img.hidden = true; });
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.add("show");
+      window.setTimeout(function () { t.classList.remove("show"); }, 2200);
+    }
+    function copyEmail() {
+      const text = "saitarunreddye@gmail.com";
+      function fallback() {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); showToast("Copied " + text); }
+        catch (err) { showToast(text); }
+        document.body.removeChild(ta);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { showToast("Copied " + text); }).catch(fallback);
+      } else fallback();
+    }
+    const copyBtn = document.getElementById("copy-email");
+    if (copyBtn) copyBtn.addEventListener("click", function (e) { e.stopPropagation(); copyEmail(); });
+
+    let badgeExpanded = true;
+    let drag = null;
+    const badgeFace = badge.querySelector(".badge-card");
+    function spaceTight() { return innerWidth < 1100 && innerWidth > 820; }
+    function restStrap() {
+      if (!badgeExpanded) return isPhone() ? 10 : (innerWidth <= 820 ? 18 : 28);
+      return isPhone() ? 36 : 48;
+    }
+    function applyStrap(y) {
+      const h = Math.max(8, restStrap() + y);
+      badge.style.setProperty("--strap", h + "px");
+    }
+    function cardY() {
+      if (!badgeFace) return 0;
+      const tr = getComputedStyle(badgeFace).transform;
+      if (!tr || tr === "none") return 0;
+      try { return new DOMMatrixReadOnly(tr).m42; }
+      catch (err) { return 0; }
+    }
+    function syncStrap() { applyStrap(cardY()); }
+    function springStrap(anim) {
+      function tick() {
+        syncStrap();
+        if (anim && (anim.playState === "running" || anim.pending)) requestAnimationFrame(tick);
+        else applyStrap(0);
+      }
+      requestAnimationFrame(tick);
+    }
+    function setBadge(expanded, spring) {
+      if (spaceTight()) expanded = false;
+      badgeExpanded = expanded;
+      badge.classList.toggle("is-compact", !expanded);
+      badge.setAttribute("aria-expanded", String(expanded));
+      if (badgeFace) badgeFace.style.transform = "";
+      applyStrap(0);
+      if (!reduced && spring && badgeFace) {
+        const anim = badgeFace.animate(
+          expanded
+            ? [{ transform: "translateY(-20px)" }, { transform: "translateY(0)" }]
+            : [{ transform: "translateY(16px)" }, { transform: "translateY(0)" }],
+          { duration: 520, easing: SPRING }
+        );
+        springStrap(anim);
+      }
+    }
+    function onBadgeDown(e) {
+      if (e.target.closest("a")) return;
+      drag = { y: e.clientY, moved: false };
+      if (badge.setPointerCapture && e.pointerId != null) badge.setPointerCapture(e.pointerId);
+    }
+    function onBadgeMove(e) {
+      if (!drag) return;
+      const dy = e.clientY - drag.y;
+      if (Math.abs(dy) > 8) drag.moved = true;
+      if (drag.moved) {
+        const t = Math.max(-48, Math.min(48, dy * 0.45));
+        if (badgeFace) badgeFace.style.transform = "translate3d(0," + t + "px,0)";
+        applyStrap(t);
+      }
+    }
+    function onBadgeUp(e) {
+      if (!drag) return;
+      const dy = e.clientY - drag.y;
+      if (badgeFace) badgeFace.style.transform = "";
+      applyStrap(0);
+      if (!drag.moved) setBadge(!badgeExpanded, true);
+      else if (dy > 36) setBadge(true, true);
+      else if (dy < -36) setBadge(false, true);
+      else setBadge(badgeExpanded, true);
+      drag = null;
+    }
+    badge.addEventListener("pointerdown", onBadgeDown);
+    badge.addEventListener("pointermove", onBadgeMove);
+    badge.addEventListener("pointerup", onBadgeUp);
+    badge.addEventListener("pointercancel", onBadgeUp);
+    document.addEventListener("pointerdown", function (e) {
+      if (!badgeExpanded) return;
+      if (e.target.closest("#id-card,.nav-tags,.chrome-dock,#term-overlay")) return;
+      setBadge(false, true);
+    });
+
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    function landTop() {
+      if (location.hash) history.replaceState(null, "", location.pathname + location.search);
+      window.scrollTo(0, 0);
+    }
+    landTop();
+    window.addEventListener("load", function () {
+      landTop();
+      requestAnimationFrame(landTop);
+    });
+    window.addEventListener("pageshow", function () {
+      landTop();
+      requestAnimationFrame(landTop);
+    });
+
+    if (innerWidth <= 820) setBadge(false, false);
+    else applyStrap(0);
+
+    (function themeInit() {
+      const meta = document.querySelector('meta[name="theme-color"]');
+      const dock = document.querySelector(".chrome-dock");
+      function apply(t) {
+        document.documentElement.setAttribute("data-theme", t);
+        try { localStorage.setItem("theme", t); } catch (e) {}
+        if (meta) meta.setAttribute("content", t === "dark" ? "#0f1115" : "#f3f3f3");
+      }
+      apply(document.documentElement.getAttribute("data-theme") || "light");
+      const btn = document.getElementById("theme-toggle");
+      if (btn) {
+        btn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          apply(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+      }
+      function setThemeDim(wantDim) {
+        if (!dock) return;
+        const on = dock.classList.contains("is-dim");
+        if (wantDim === on) return;
+        dock.classList.toggle("is-dim", wantDim);
+      }
+      // Phones only: pure scrollY hysteresis. Show at <=24, hide at >=120,
+      // keep current state in the dead band so a nudge never toggles.
+      function syncThemeDock() {
+        if (!dock) return;
+        if (!isPhone()) {
+          setThemeDim(false);
+          return;
+        }
+        const y = window.pageYOffset || window.scrollY || 0;
+        const dimmed = dock.classList.contains("is-dim");
+        let wantDim = dimmed;
+        if (y <= 24) wantDim = false;
+        else if (y >= 120) wantDim = true;
+        setThemeDim(wantDim);
+      }
+      window.addEventListener("scroll", function () {
+        if (!isPhone() || !dock) return;
+        syncThemeDock();
+      }, { passive: true });
+      window.addEventListener("resize", syncThemeDock);
+      syncThemeDock();
+    })();
+
+    document.querySelectorAll(".commit-head").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const art = btn.closest(".commit");
+        const on = !art.classList.contains("open");
+        art.classList.toggle("open", on);
+        btn.setAttribute("aria-expanded", String(on));
+      });
+    });
+
+    (function terminal() {
+      const out = document.getElementById("term-out");
+      const input = document.getElementById("term-in");
+      const form = document.getElementById("term-form");
+      if (!out || !input || !form) return;
+      const hist = [];
+      let hi = -1;
+      const cmds = ["help", "whoami", "ls", "ls projects", "cat resume", "contact", "clear", "exit", "sudo hire tarun"];
+      function print(t) { out.textContent += t + "\n"; }
+      print("tarun-sh 0.1. Type help.");
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        const raw = input.value.trim();
+        const line = raw.toLowerCase();
+        print("$ " + raw);
+        input.value = "";
+        if (raw) { hist.push(raw); hi = hist.length; }
+        if (line === "help") print("help, whoami, ls, ls projects, cat resume, contact, clear, exit, sudo hire tarun");
+        else if (line === "whoami") print("Sai Tarun Reddy\nSoftware Engineer, AI/ML\nOpen to Software Engineer, AI/ML roles.");
+        else if (line === "ls") print("home  experience  projects  about-me  resume.pdf");
+        else if (line === "ls projects") print("Samantha\nSupport-Ticket RAG Chatbot\nGroundTab\nStrata\nPocket Referee");
+        else if (line === "cat resume") { print("opening resume.pdf"); window.open("./resume/Sai_Tarun_Reddy_Resume_AI.pdf?v=a450341c", "_blank"); }
+        else if (line === "contact") print("saitarunreddye@gmail.com\n+1 (940) 285-0439\nhttps://www.linkedin.com/in/esaitarun\nhttps://github.com/saitarunreddye");
+        else if (line === "clear") out.textContent = "";
+        else if (line === "exit") closeOverlays();
+        else if (line === "sudo hire tarun") {
+          print("permission granted. Tarun is open to Software Engineer, AI/ML roles.");
+          window.location.href = "mailto:saitarunreddye@gmail.com?subject=" + encodeURIComponent("Let's talk") + "&body=" + encodeURIComponent("Hi Tarun,");
+        } else if (line) print("command not found: " + raw);
+        out.parentNode.scrollTop = out.parentNode.scrollHeight;
+      });
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (!hist.length) return;
+          hi = Math.max(0, hi - 1);
+          input.value = hist[hi];
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          hi = Math.min(hist.length, hi + 1);
+          input.value = hist[hi] || "";
+        } else if (e.key === "Tab") {
+          e.preventDefault();
+          const hit = cmds.find(function (c) { return c.indexOf(input.value.toLowerCase()) === 0; });
+          if (hit) input.value = hit;
+        }
+      });
+    })();
+
+    function layoutSkills() {
+      const map = {
+        Python: ["Samantha", "RAG Chatbot", "GroundTab"],
+        TypeScript: ["Incentives"],
+        SQL: ["Incentives", "A2Z"],
+        React: ["Utilyze", "Incentives"],
+        "Node.js": ["Utilyze"],
+        PostgreSQL: ["A2Z", "GroundTab"],
+        PyTorch: ["Strata", "Pocket Referee"],
+        Ollama: ["Samantha"],
+        FAISS: ["RAG Chatbot"],
+        FastAPI: ["GroundTab"],
+        Docker: ["Incentives"],
+        ETL: ["A2Z"]
+      };
+      const svg = document.getElementById("skill-graph");
+      const fall = document.getElementById("skill-fallback");
+      if (!svg) return;
+      const nG = svg.querySelector(".nodes");
+      const eG = svg.querySelector(".edges");
+      const lG = svg.querySelector(".leaders");
+      nG.innerHTML = ""; eG.innerHTML = ""; if (lG) lG.innerHTML = "";
+      if (fall && !fall.dataset.ready) {
+        Object.keys(map).forEach(function (sk) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = sk + " (" + map[sk].join(", ") + ")";
+          b.addEventListener("click", function () { highlight(sk); });
+          fall.appendChild(b);
+        });
+        fall.dataset.ready = "1";
+      }
+      const skills = Object.keys(map);
+      const jobs = ["A2Z", "Utilyze", "Incentives", "Samantha", "RAG Chatbot", "GroundTab", "Strata", "Pocket Referee"];
+      const W = 960;
+      const mobile = innerWidth <= 700;
+      const pad = mobile ? 90 : 70;
+      const sCols = mobile ? 2 : 4;
+      const jCols = mobile ? 2 : 4;
+      function splitName(name) {
+        if (name.length < 11 || name.indexOf(" ") === -1) return [name];
+        const i = name.lastIndexOf(" ");
+        return [name.slice(0, i), name.slice(i + 1)];
+      }
+      function grid(list, cols, y0, rowGap) {
+        const rows = Math.ceil(list.length / cols);
+        return list.map(function (name, i) {
+          const r = Math.floor(i / cols);
+          const c = i % cols;
+          const inRow = Math.min(cols, list.length - r * cols);
+          const x = pad + (c + 0.5) * ((W - pad * 2) / inRow);
+          const y = y0 + r * rowGap;
+          return { name: name, x: x, y: y, kind: list === skills ? "skill" : "job", lines: splitName(name) };
+        });
+      }
+      const top = grid(skills, sCols, 78, mobile ? 100 : 86);
+      const lastSkillY = top[top.length - 1].y;
+      const bot = grid(jobs, jCols, lastSkillY + (mobile ? 170 : 150), mobile ? 200 : 130);
+      const lastJobY = bot[bot.length - 1].y;
+      const H = lastJobY + 80;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      const pts = top.concat(bot);
+      const labels = pts.map(function (p) {
+        const longest = p.lines.reduce(function (m, s) { return Math.max(m, s.length); }, 0);
+        const w = Math.max(40, longest * 7.4);
+        const h = p.lines.length * 14;
+        const oy = p.kind === "skill" ? -(18 + h) : 26;
+        return { p: p, ox: 0, oy: oy, w: w, h: h };
+      });
+      function box(L) {
+        const x = L.p.x + L.ox;
+        const y = L.p.y + L.oy;
+        return { l: x - L.w / 2 - 3, r: x + L.w / 2 + 3, t: y - 12, b: y + L.h - 6 };
+      }
+      function hit(a, b) { return a.l < b.r && a.r > b.l && a.t < b.b && a.b > b.t; }
+      for (let pass = 0; pass < 18; pass++) {
+        for (let i = 0; i < labels.length; i++) {
+          for (let j = i + 1; j < labels.length; j++) {
+            const A = box(labels[i]), B = box(labels[j]);
+            if (!hit(A, B)) continue;
+            const dy = (B.b - A.t) > (A.b - B.t) ? 8 : -8;
+            labels[j].oy += labels[j].p.kind === "job" ? Math.abs(dy) : dy;
+            labels[i].ox -= 6;
+            labels[j].ox += 6;
+          }
+        }
+      }
+      labels.forEach(function (L) {
+        const b = box(L);
+        if (b.l < 8) L.ox += 8 - b.l;
+        if (b.r > W - 8) L.ox -= b.r - (W - 8);
+        if (b.t < 12) L.oy += 12 - b.t;
+        if (b.b > H - 8) L.oy -= b.b - (H - 8);
+      });
+      pts.forEach(function (p, i) {
+        const L = labels[i];
+        const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        c.setAttribute("cx", p.x); c.setAttribute("cy", p.y); c.setAttribute("r", "7");
+        c.setAttribute("class", "node");
+        c.setAttribute("data-name", p.name);
+        const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        t.setAttribute("x", p.x + L.ox);
+        t.setAttribute("y", p.y + L.oy);
+        t.setAttribute("text-anchor", "middle");
+        t.setAttribute("data-name", p.name);
+        p.lines.forEach(function (line, li) {
+          const ts = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
+          ts.setAttribute("x", p.x + L.ox);
+          ts.setAttribute("dy", li === 0 ? "0" : "14");
+          ts.textContent = line;
+          t.appendChild(ts);
+        });
+        nG.appendChild(c); nG.appendChild(t);
+        if (Math.abs(L.ox) > 10 || Math.abs(L.oy) > 18) {
+          const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          ln.setAttribute("x1", p.x); ln.setAttribute("y1", p.y);
+          ln.setAttribute("x2", p.x + L.ox); ln.setAttribute("y2", p.y + L.oy + (L.oy > 0 ? -8 : 4));
+          ln.setAttribute("class", "leader");
+          if (lG) lG.appendChild(ln);
+        }
+      });
+      skills.forEach(function (sk) {
+        map[sk].forEach(function (j) {
+          const a = top.find(function (p) { return p.name === sk; });
+          const b = bot.find(function (p) { return p.name === j; });
+          if (!a || !b) return;
+          const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          l.setAttribute("x1", a.x); l.setAttribute("y1", a.y);
+          l.setAttribute("x2", b.x); l.setAttribute("y2", b.y);
+          l.setAttribute("class", "edge");
+          l.setAttribute("data-a", sk); l.setAttribute("data-b", j);
+          const len = Math.hypot(b.x - a.x, b.y - a.y);
+          l.setAttribute("stroke-dasharray", String(len));
+          l.setAttribute("stroke-dashoffset", reduced ? "0" : String(len));
+          l.dataset.len = String(len);
+          eG.appendChild(l);
+        });
+      });
+      svg.querySelectorAll(".node").forEach(function (n) {
+        n.style.transformBox = "fill-box";
+        n.style.transformOrigin = "center";
+        if (!reduced) { n.style.opacity = "0"; n.style.transform = "scale(0.4)"; }
+      });
+      function highlight(name) {
+        svg.querySelectorAll(".edge").forEach(function (l) {
+          const on = !name || l.getAttribute("data-a") === name || l.getAttribute("data-b") === name;
+          l.style.stroke = on && name ? "var(--accent)" : "var(--line)";
+          l.style.opacity = on ? "1" : ".18";
+        });
+      }
+      svg.onclick = function (e) {
+        const t = e.target.closest("text,circle");
+        highlight(t ? t.getAttribute("data-name") : "");
+      };
+      applySkillProgress(lastSkillP);
+    }
+
+    let lastSkillP = 0;
+    function applySkillProgress(p) {
+      lastSkillP = p;
+      const svg = document.getElementById("skill-graph");
+      if (!svg) return;
+      if (reduced) p = 1;
+      const edges = svg.querySelectorAll(".edge");
+      const nodes = svg.querySelectorAll(".node");
+      const texts = svg.querySelectorAll("text");
+      function localOf(i, n, lead) {
+        const span = Math.max(n - 1, 1);
+        const start = lead + (i / span) * (0.42 - lead);
+        if (p <= start) return 0;
+        return Math.min(1, (p - start) / (1 - start));
+      }
+      edges.forEach(function (l, i) {
+        const len = parseFloat(l.dataset.len || l.getAttribute("stroke-dasharray"));
+        const local = localOf(i, edges.length, 0);
+        l.setAttribute("stroke-dashoffset", String(len * (1 - local)));
+      });
+      nodes.forEach(function (n, i) {
+        const local = localOf(i, nodes.length, 0.06);
+        n.style.opacity = String(local);
+        n.style.transform = "scale(" + (0.4 + 0.6 * local) + ")";
+      });
+      texts.forEach(function (t, i) {
+        const local = reduced ? 1 : localOf(i, texts.length, 0.1);
+        t.style.opacity = String(local);
+      });
+    }
+
+    function countUp(el) {
+      if (!el || el.dataset.ran) return;
+      el.dataset.ran = "1";
+      const to = parseFloat(el.getAttribute("data-count"));
+      const fmt = el.getAttribute("data-fmt") || el.getAttribute("data-count");
+      const t0 = performance.now();
+      function step(now) {
+        const p = Math.min(1, (now - t0) / 700);
+        if (fmt.indexOf("%") !== -1) el.textContent = (to * p).toFixed(String(fmt.split(".")[1] || "").replace("%", "").length || 1) + "%";
+        else if (fmt.indexOf(".") !== -1) el.textContent = (to * p).toFixed((fmt.split(".")[1] || "").length);
+        else el.textContent = Math.round(to * p).toLocaleString("en-US");
+        if (p < 1) requestAnimationFrame(step);
+        else el.textContent = fmt;
+      }
+      requestAnimationFrame(step);
+    }
+    function setActiveSection(id) {
+      document.querySelectorAll(".nav-tags button").forEach(function (b) {
+        const on = b.getAttribute("data-go") === id;
+        b.classList.toggle("is-active", on);
+        if (on) b.setAttribute("aria-current", "page");
+        else b.removeAttribute("aria-current");
+      });
+      document.querySelectorAll("#sec-progress-dots span").forEach(function (d) {
+        d.classList.toggle("is-active", d.getAttribute("data-sec") === id);
+      });
+      if (id === "home") { homeOn = true; startNet(); }
+      else { homeOn = false; stopNet(); }
+    }
+    (function motion() {
+      const enterTargets = ["experience", "projects", "about", "contact"];
+      if (reduced) {
+        document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("in"); });
+        enterTargets.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) el.classList.add("is-in");
+        });
+        applySkillProgress(1);
+        document.querySelectorAll("[data-count]").forEach(function (el) {
+          el.textContent = el.getAttribute("data-fmt") || el.getAttribute("data-count");
+        });
+      } else {
+        function resetSectionCounts(section) {
+          section.querySelectorAll("[data-count]").forEach(function (el) {
+            const r = el.getBoundingClientRect();
+            const visible = r.width > 1 && r.height > 1 && r.bottom > 0 && r.top < innerHeight;
+            // Never zero a number that is currently on screen.
+            if (visible) return;
+            delete el.dataset.ran;
+            el.textContent = "0";
+          });
+        }
+        function sectionFarAway(section) {
+          const r = section.getBoundingClientRect();
+          const vh = innerHeight || 1;
+          return r.bottom < -vh || r.top > vh * 2;
+        }
+        function cancelSectionLeave(section) {
+          if (section._leaveT) {
+            window.clearTimeout(section._leaveT);
+            section._leaveT = 0;
+          }
+        }
+        function scheduleSectionLeave(section) {
+          cancelSectionLeave(section);
+          section._leaveT = window.setTimeout(function () {
+            section._leaveT = 0;
+            if (!section.classList.contains("is-in")) return;
+            if (!sectionFarAway(section)) return;
+            if (section.id === "projects") {
+              section.querySelectorAll(".proj-card").forEach(function (c) { c.classList.add("is-shown"); });
+            }
+            resetSectionCounts(section);
+            section.classList.remove("is-in");
+          }, 220);
+        }
+        const chromeH = (function () {
+          if (!isPhone()) return 0;
+          const bar = document.querySelector(".phone-chrome-bar");
+          return bar ? Math.ceil(bar.getBoundingClientRect().height) : 82;
+        })();
+        // On phones, inset the top by the opaque chrome so entrances fire once
+        // content clears the strip, not while the boundary sits under it.
+        const enterMargin = chromeH
+          ? ("-" + chromeH + "px 0px -8% 0px")
+          : "0px 0px -6% 0px";
+        const enterIo = new IntersectionObserver(function (ents) {
+          ents.forEach(function (en) {
+            const section = en.target;
+            if (!en.isIntersecting) return;
+            if (chromeH && en.intersectionRatio < 0.08) return;
+            cancelSectionLeave(section);
+            if (section.classList.contains("is-in")) return;
+            section.classList.add("is-in");
+            if (section.id === "projects") {
+              section.querySelectorAll(".proj-card").forEach(function (c) { c.classList.add("is-shown"); });
+            }
+            section.querySelectorAll("[data-count]").forEach(function (el) {
+              if (el.dataset.ran) return;
+              countUp(el);
+            });
+          });
+        }, {
+          threshold: chromeH ? [0.08, 0.15, 0.25] : [0, 0.01, 0.08, 0.15],
+          rootMargin: enterMargin
+        });
+        // Leave only when far out of view; debounce so boundary jitter cannot replay.
+        const leaveIo = new IntersectionObserver(function (ents) {
+          ents.forEach(function (en) {
+            const section = en.target;
+            if (en.isIntersecting || en.intersectionRatio > 0) {
+              cancelSectionLeave(section);
+              return;
+            }
+            if (!section.classList.contains("is-in")) return;
+            scheduleSectionLeave(section);
+          });
+        }, { threshold: 0, rootMargin: "120% 0px 120% 0px" });
+        enterTargets.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          enterIo.observe(el);
+          leaveIo.observe(el);
+        });
+      }
+
+      const secs = ["home", "experience", "projects", "about"].map(function (id) { return document.getElementById(id); });
+      const sio = new IntersectionObserver(function (ents) {
+        ents.forEach(function (en) {
+          if (!en.isIntersecting) return;
+          setActiveSection(en.target.id);
+        });
+      }, { rootMargin: "-35% 0px -50% 0px", threshold: 0.01 });
+      secs.forEach(function (s) { if (s) sio.observe(s); });
+
+      const fill = document.getElementById("sec-progress-fill");
+      let skillRaf = 0;
+      let lastSkillP = -1;
+      function onScrollFrame() {
+        skillRaf = 0;
+        const max = document.documentElement.scrollHeight - innerHeight;
+        const p = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        if (fill) fill.style.transform = "scaleX(" + p + ")";
+        const svg = document.getElementById("skill-graph");
+        if (!svg || reduced) return;
+        const r = svg.getBoundingClientRect();
+        const vh = innerHeight;
+        const start = vh + 32;
+        const end = vh * 0.4;
+        let skillP = Math.max(0, Math.min(1, (start - r.top) / (start - end)));
+        const about = document.getElementById("about");
+        // While About is in-view and the graph is on screen, avoid snapping opacity to 0.
+        if (about && about.classList.contains("is-in") && r.bottom > 0 && r.top < vh) {
+          skillP = Math.max(skillP, 0.12);
+        }
+        if (lastSkillP >= 0 && Math.abs(skillP - lastSkillP) < 0.012) return;
+        lastSkillP = skillP;
+        applySkillProgress(skillP);
+      }
+      window.addEventListener("scroll", function () {
+        if (!skillRaf) skillRaf = requestAnimationFrame(onScrollFrame);
+      }, { passive: true });
+      onScrollFrame();
+    })();
+
+    layoutSkills();
+    const boot = function () { landTop(); entrance(); pose(); };
+    if (document.fonts && document.fonts.ready) {
+      const fail = window.setTimeout(boot, 1800);
+      document.fonts.ready.then(function () { window.clearTimeout(fail); boot(); });
+    } else boot();
+  </script>
+</body>
+</html>
